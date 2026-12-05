@@ -233,7 +233,7 @@ export function NotificationBell({ variant = "header" }: NotificationBellProps) 
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-sm bg-background border border-border shadow-2xl z-50 overflow-hidden animate-in fade-in duration-150">
+        <div className="absolute right-0 mt-3 w-80 sm:w-96 rounded-2xl spatial-panel-strong z-50 overflow-hidden animate-in fade-in duration-150">
           {/* Header */}
           <div className="px-4 py-3 bg-secondary/30 border-b border-border flex items-center justify-between">
             <div className="flex items-center space-x-2">

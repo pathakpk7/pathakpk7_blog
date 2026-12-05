@@ -93,8 +93,8 @@ export default async function LibraryPage() {
   const validComments = comments.filter((c) => Boolean(c && c.post));
 
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 min-h-screen">
-      <header className="space-y-3 border-b border-border pb-6">
+    <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 space-y-8 min-h-screen">
+      <header className="spatial-panel rounded-3xl p-6 sm:p-10 space-y-3">
         <div className="flex items-center space-x-2 text-blue-600 dark:text-blue-400">
           <BookOpen className="w-5 h-5" />
           <span className="text-xs font-semibold uppercase tracking-wider font-mono">

@@ -52,7 +52,7 @@ export default async function StudioDashboardPage() {
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2">
+        <div className="p-5 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-lg space-y-2">
           <div className="flex items-center justify-between text-zinc-400">
             <span className="text-xs uppercase tracking-wider font-medium">Drafts</span>
             <FileText className="w-4 h-4 text-amber-500" />
@@ -60,7 +60,7 @@ export default async function StudioDashboardPage() {
           <p className="text-3xl font-bold text-white font-mono">{draftsCount}</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2">
+        <div className="p-5 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-lg space-y-2">
           <div className="flex items-center justify-between text-zinc-400">
             <span className="text-xs uppercase tracking-wider font-medium">Published</span>
             <FileText className="w-4 h-4 text-emerald-500" />
@@ -68,7 +68,7 @@ export default async function StudioDashboardPage() {
           <p className="text-3xl font-bold text-white font-mono">{publishedCount}</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2">
+        <div className="p-5 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-lg space-y-2">
           <div className="flex items-center justify-between text-zinc-400">
             <span className="text-xs uppercase tracking-wider font-medium">Scheduled</span>
             <Clock className="w-4 h-4 text-blue-500" />
@@ -76,7 +76,7 @@ export default async function StudioDashboardPage() {
           <p className="text-3xl font-bold text-white font-mono">{scheduledCount}</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2">
+        <div className="p-5 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-lg space-y-2">
           <div className="flex items-center justify-between text-zinc-400">
             <span className="text-xs uppercase tracking-wider font-medium">Total Views</span>
             <Eye className="w-4 h-4 text-purple-500" />
@@ -96,7 +96,7 @@ export default async function StudioDashboardPage() {
             </Link>
           </div>
 
-          <div className="rounded-2xl bg-zinc-900 border border-zinc-800 divide-y divide-zinc-800 overflow-hidden">
+          <div className="rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 divide-y divide-white/10 overflow-hidden shadow-lg">
             {recentDrafts.length === 0 ? (
               <p className="p-6 text-sm text-zinc-400 italic text-center">No active drafts. Ready to start a new article!</p>
             ) : (
@@ -133,7 +133,7 @@ export default async function StudioDashboardPage() {
         {/* Engagement Quick Stats */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold font-serif-editorial text-white">Reader Activity</h2>
-          <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-6">
+          <div className="rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 p-6 space-y-6 shadow-lg">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3 text-sm text-zinc-300">
                 <Heart className="w-4 h-4 text-rose-500" />

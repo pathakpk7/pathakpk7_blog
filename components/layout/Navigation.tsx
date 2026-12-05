@@ -19,7 +19,10 @@ export function Navigation() {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-sm font-medium">
+    <nav
+      aria-label="Primary sections"
+      className="hidden lg:flex items-center p-1 rounded-full spatial-inset gap-0.5 text-sm font-medium"
+    >
       {SECTIONS.map((item) => {
         const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
         return (
@@ -28,9 +31,9 @@ export function Navigation() {
             href={item.href}
             prefetch={true}
             className={cn(
-              "relative px-3 py-1.5 text-xs xl:text-[13px] transition-colors rounded-sm",
+              "relative px-3.5 py-1.5 text-xs xl:text-[13px] transition-colors rounded-full",
               isActive
-                ? "text-blue-600 dark:text-blue-400 font-semibold"
+                ? "text-foreground font-semibold"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -38,8 +41,8 @@ export function Navigation() {
             {isActive && (
               <motion.div
                 layoutId="activeNavIndicator"
-                className="absolute inset-0 bg-blue-500/10 dark:bg-blue-500/15 border border-blue-500/20 rounded-sm -z-0"
-                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                className="absolute inset-0 rounded-full bg-white/90 dark:bg-white/15 border border-black/5 dark:border-white/15 shadow-xs -z-0"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
           </Link>

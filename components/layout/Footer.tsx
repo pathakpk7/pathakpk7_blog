@@ -4,13 +4,13 @@ import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="w-full border-t border-border bg-background mt-24 py-16 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <footer className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 mt-24 pb-10">
+      <div className="spatial-panel rounded-3xl p-8 sm:p-12 space-y-12">
         {/* Top Section: Architectural Brand Presence */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-4">
             <Link href="/" className="inline-flex items-center space-x-2.5 group">
-              <div className="relative w-8 h-8 rounded-sm overflow-hidden bg-[#0d1117] border border-border/80 shrink-0 flex items-center justify-center shadow-xs">
+              <div className="relative w-8 h-8 rounded-xl overflow-hidden bg-[#0d1117] border border-white/15 shrink-0 flex items-center justify-center shadow-xs">
                 <Image
                   src="/emblem.png"
                   alt="ThePathak Logo"
@@ -32,7 +32,7 @@ export function Footer() {
           {/* Navigation Columns */}
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             <div className="space-y-3">
-              <h3 className="text-xs font-medium text-foreground tracking-wider">
+              <h3 className="text-xs font-semibold text-foreground tracking-wider uppercase">
                 Publications
               </h3>
               <ul className="space-y-2.5 text-xs text-muted-foreground">
@@ -60,7 +60,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xs font-medium text-foreground tracking-wider">
+              <h3 className="text-xs font-semibold text-foreground tracking-wider uppercase">
                 Perspectives
               </h3>
               <ul className="space-y-2.5 text-xs text-muted-foreground">
@@ -88,7 +88,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-3 col-span-2 sm:col-span-1">
-              <h3 className="text-xs font-medium text-foreground tracking-wider">
+              <h3 className="text-xs font-semibold text-foreground tracking-wider uppercase">
                 Dialogue
               </h3>
               <ul className="space-y-2.5 text-xs text-muted-foreground">
@@ -127,7 +127,7 @@ export function Footer() {
         {/* Bottom Line: Colophon */}
         <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-muted-foreground gap-4">
           <p>© {new Date().getFullYear()} ThePathak.tech — All rights reserved</p>
-          <p className="font-serif italic text-muted-foreground">
+          <p className="font-serif-editorial italic text-muted-foreground">
             Thoughtful engineering, considered words
           </p>
         </div>

@@ -12,7 +12,7 @@ import {
   ExternalLink,
   ArrowRight,
 } from "lucide-react";
-import { formatDate } from "@/lib/utils";
+import { formatDate, cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 export interface LibraryItem {
@@ -125,33 +125,33 @@ export function LibraryView({ user, bookmarks, likes, history, comments }: Libra
   ];
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       {/* Overview Masthead */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-border pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 spatial-panel rounded-2xl p-5 sm:p-6">
         <div>
-          <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
-            Saved Library
-          </h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h2 className="font-serif-editorial text-2xl font-semibold tracking-tight text-foreground">
+            Saved Collection
+          </h2>
+          <p className="text-xs text-muted-foreground mt-0.5">
             Personal archive for @{user.username || "reader"}
           </p>
         </div>
 
         {/* Search inside Library */}
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-muted-foreground" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
           <input
             type="text"
             placeholder="Search saved dispatches..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-secondary/50 border border-border rounded-sm focus:outline-none focus:border-foreground text-foreground placeholder:text-muted-foreground"
+            className="w-full pl-9 pr-3 py-2 text-xs spatial-inset rounded-full focus:outline-none focus:border-blue-500 text-foreground placeholder:text-muted-foreground"
           />
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="flex items-center space-x-2 border-b border-border pb-px overflow-x-auto">
+      {/* Spatial Pill Tabs */}
+      <div className="inline-flex items-center p-1 rounded-full spatial-inset overflow-x-auto max-w-full">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -159,19 +159,19 @@ export function LibraryView({ user, bookmarks, likes, history, comments }: Libra
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className="relative px-3 py-2 text-xs sm:text-sm font-medium transition-colors flex items-center space-x-2 rounded-sm"
+              className="relative px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors flex items-center space-x-2 rounded-full whitespace-nowrap cursor-pointer"
             >
-              <span className={isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"}>
+              <span className={cn("relative z-10", isActive ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground")}>
                 {tab.label}
               </span>
-              <span className="text-xs text-muted-foreground">
+              <span className="relative z-10 text-xs text-muted-foreground">
                 ({tab.count})
               </span>
               {isActive && (
                 <motion.div
                   layoutId="libraryActiveTab"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-white/90 dark:bg-white/15 border border-black/5 dark:border-white/15 shadow-xs"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               )}
             </button>
@@ -189,7 +189,7 @@ export function LibraryView({ user, bookmarks, likes, history, comments }: Libra
             </div>
 
             {filteredBookmarks.length === 0 ? (
-              <div className="py-20 text-center space-y-3 bg-secondary/30 rounded-sm">
+              <div className="py-20 text-center space-y-3 spatial-panel rounded-3xl">
                 <p className="text-sm font-medium text-foreground">
                   {searchQuery ? "No bookmarks match your search" : "Your bookmark library is empty"}
                 </p>
@@ -201,14 +201,14 @@ export function LibraryView({ user, bookmarks, likes, history, comments }: Libra
                 <div className="pt-2">
                   <Link
                     href="/"
-                    className="inline-flex items-center space-x-1.5 px-4 py-2 bg-foreground text-background text-xs font-medium rounded-sm hover:opacity-90 transition-opacity"
+                    className="inline-flex items-center space-x-1.5 px-5 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-full hover:bg-blue-500 transition-colors"
                   >
                     <span>Browse publications</span>
                   </Link>
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {filteredBookmarks.map((post) => (
                   <ArticleCard key={post.id} post={post as any} variant="standard" />
                 ))}
@@ -225,7 +225,7 @@ export function LibraryView({ user, bookmarks, likes, history, comments }: Libra
             </div>
 
             {filteredLikes.length === 0 ? (
-              <div className="py-20 text-center space-y-3 bg-secondary/30 rounded-sm">
+              <div className="py-20 text-center space-y-3 spatial-panel rounded-3xl">
                 <p className="text-sm font-medium text-foreground">
                   {searchQuery ? "No appreciated articles match your search" : "No appreciated articles yet"}
                 </p>
@@ -235,14 +235,14 @@ export function LibraryView({ user, bookmarks, likes, history, comments }: Libra
                 <div className="pt-2">
                   <Link
                     href="/"
-                    className="inline-flex items-center space-x-1.5 px-4 py-2 bg-foreground text-background text-xs font-medium rounded-sm hover:opacity-90 transition-opacity"
+                    className="inline-flex items-center space-x-1.5 px-5 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-full hover:bg-blue-500 transition-colors"
                   >
                     <span>Browse publications</span>
                   </Link>
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {filteredLikes.map((post) => (
                   <ArticleCard key={post.id} post={post as any} variant="standard" />
                 ))}
@@ -259,7 +259,7 @@ export function LibraryView({ user, bookmarks, likes, history, comments }: Libra
             </div>
 
             {filteredHistory.length === 0 ? (
-              <div className="py-20 text-center space-y-3 bg-secondary/30 rounded-sm">
+              <div className="py-20 text-center space-y-3 spatial-panel rounded-3xl">
                 <p className="text-sm font-medium text-foreground">
                   {searchQuery ? "No history entries match your search" : "No reading history recorded yet"}
                 </p>
@@ -269,18 +269,18 @@ export function LibraryView({ user, bookmarks, likes, history, comments }: Libra
                 <div className="pt-2">
                   <Link
                     href="/"
-                    className="inline-flex items-center space-x-1.5 px-4 py-2 bg-foreground text-background text-xs font-medium rounded-sm hover:opacity-90 transition-opacity"
+                    className="inline-flex items-center space-x-1.5 px-5 py-2 bg-primary text-primary-foreground text-xs font-medium rounded-full hover:bg-blue-500 transition-colors"
                   >
                     <span>Start reading</span>
                   </Link>
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {filteredHistory.map((h) => (
-                  <div key={h.id} className="relative">
+                  <div key={h.id} className="relative space-y-1.5">
                     <ArticleCard post={h.post as any} variant="horizontal" />
-                    <div className="text-[11px] text-muted-foreground pt-1">
+                    <div className="text-[11px] text-muted-foreground px-2">
                       Read {formatDate(h.lastReadAt)}
                     </div>
                   </div>
@@ -298,7 +298,7 @@ export function LibraryView({ user, bookmarks, likes, history, comments }: Libra
             </div>
 
             {filteredComments.length === 0 ? (
-              <div className="py-20 text-center space-y-3 bg-secondary/30 rounded-sm">
+              <div className="py-20 text-center space-y-3 spatial-panel rounded-3xl">
                 <p className="text-sm font-medium text-foreground">
                   {searchQuery ? "No comments match your search" : "No discussion comments posted yet"}
                 </p>
@@ -311,7 +311,7 @@ export function LibraryView({ user, bookmarks, likes, history, comments }: Libra
                 {filteredComments.map((comment) => (
                   <article
                     key={comment.id}
-                    className="p-5 sm:p-6 bg-secondary/30 rounded-sm space-y-3"
+                    className="p-5 sm:p-6 spatial-panel rounded-2xl space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-xs">
                       <div className="flex items-center space-x-2">

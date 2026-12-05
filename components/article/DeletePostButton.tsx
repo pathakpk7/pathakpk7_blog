@@ -117,8 +117,8 @@ export function DeletePostButton({
 
       {/* Confirmation Modal */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="relative w-full max-w-md bg-card dark:bg-zinc-900 rounded-2xl border border-border shadow-2xl p-6 space-y-5 text-left">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
+          <div className="relative w-full max-w-md spatial-panel-strong rounded-2xl p-6 space-y-5 text-left">
             <button
               onClick={() => setIsOpen(false)}
               className="absolute top-4 right-4 p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"

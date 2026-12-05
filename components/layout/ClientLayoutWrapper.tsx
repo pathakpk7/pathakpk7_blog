@@ -1,23 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { SearchModal } from "@/components/search/SearchModal";
 import { usePathname } from "next/navigation";
-import { JournalProvider, useJournal } from "@/components/enchanted/JournalContext";
 
-function InnerLayoutWrapper({ children }: { children: React.ReactNode }) {
+export function ClientLayoutWrapper({ children }: { children: React.ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
-  const { isJournalOpen } = useJournal();
 
   const isStudio = pathname.startsWith("/studio");
   const isAuth = pathname === "/login" || pathname === "/signup";
-  const isLandingDesk = (pathname === "/" || pathname === "") && !isJournalOpen;
 
-  // For Studio, Login/Signup, or the initial full-screen Enchanted Desk, don't show the standard tech navbar/footer
-  if (isStudio || isAuth || isLandingDesk) {
+  useEffect(() => {
+    if (isStudio || isAuth) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isStudio, isAuth]);
+
+  if (isStudio || isAuth) {
     return <>{children}</>;
   }
 
@@ -28,13 +36,5 @@ function InnerLayoutWrapper({ children }: { children: React.ReactNode }) {
       <Footer />
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
-  );
-}
-
-export function ClientLayoutWrapper({ children }: { children: React.ReactNode }) {
-  return (
-    <JournalProvider>
-      <InnerLayoutWrapper>{children}</InnerLayoutWrapper>
-    </JournalProvider>
   );
 }

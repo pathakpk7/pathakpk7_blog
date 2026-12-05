@@ -78,8 +78,8 @@ export default async function SettingsPage() {
   const publishedPosts = user.posts || [];
 
   return (
-    <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 min-h-screen">
-      <header className="space-y-2 border-b border-border pb-6">
+    <main className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 space-y-8 min-h-screen">
+      <header className="spatial-panel rounded-3xl p-6 sm:p-9 space-y-2">
         <div className="flex items-center space-x-2 text-blue-600 dark:text-blue-400">
           <SettingsIcon className="w-5 h-5" />
           <span className="text-xs font-semibold uppercase tracking-wider font-mono">Account & Preferences</span>

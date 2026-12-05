@@ -184,7 +184,7 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
     <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8">
       {/* Mobile Hamburger Navigation Header */}
       <div className="md:hidden col-span-1">
-        <div className="flex items-center justify-between p-3 rounded-2xl bg-card border border-border shadow-xs">
+        <div className="flex items-center justify-between p-3 rounded-2xl spatial-panel">
           <div className="flex items-center space-x-2.5">
             {activeTab === "profile" && <User className="w-4 h-4 text-blue-500" />}
             {activeTab === "appearance" && <Sun className="w-4 h-4 text-amber-500" />}
@@ -198,7 +198,7 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl bg-muted/70 text-foreground hover:bg-muted transition-colors flex items-center space-x-1.5 text-xs font-semibold border border-border"
+            className="p-2 rounded-full spatial-inset text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center space-x-1.5 text-xs font-semibold"
             aria-label="Toggle settings menu"
           >
             {mobileMenuOpen ? (
@@ -217,7 +217,7 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
 
         {/* Mobile Expanded Menu */}
         {mobileMenuOpen && (
-          <div className="mt-2.5 p-2 rounded-sm bg-card border border-border shadow-lg space-y-1">
+          <div className="mt-2.5 p-2 rounded-2xl spatial-panel-strong space-y-1">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -228,10 +228,10 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
                     setActiveTab(tab.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-sm text-xs font-medium transition-colors text-left ${
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors text-left ${
                     isActive
-                      ? "bg-secondary text-foreground font-semibold"
-                      : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                      ? "bg-white/80 dark:bg-white/15 text-foreground font-semibold shadow-xs"
+                      : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 hover:text-foreground"
                   }`}
                 >
                   <span className="flex items-center space-x-2.5">
@@ -247,7 +247,7 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
               <Link
                 href={`/${user.profile?.username || cleanHandle}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-sm text-xs font-medium text-foreground bg-secondary/40 hover:bg-secondary transition-colors"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-foreground spatial-inset hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               >
                 <span className="flex items-center space-x-2.5">
                   <User className="w-3.5 h-3.5" />
@@ -261,7 +261,7 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
       </div>
 
       {/* Desktop Sidebar Navigation */}
-      <div className="hidden md:flex md:flex-col gap-1.5 border-r border-border pr-4">
+      <div className="hidden md:flex md:flex-col gap-1.5 spatial-panel rounded-3xl p-3 h-fit">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -269,10 +269,10 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center space-x-2 px-3.5 py-2 rounded-sm text-xs font-medium transition-colors text-left ${
+              className={`flex items-center space-x-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors text-left cursor-pointer ${
                 isActive
-                  ? "bg-secondary text-foreground font-semibold"
-                  : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                  ? "bg-white/90 dark:bg-white/15 text-foreground font-semibold shadow-xs"
+                  : "text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 hover:text-foreground"
               }`}
             >
               <Icon className={`w-4 h-4 ${tab.iconColor || ""}`} />
@@ -284,7 +284,7 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
         <div className="pt-2 border-t border-border mt-2">
           <Link
             href={`/${user.profile?.username || cleanHandle}`}
-            className="flex items-center justify-between px-3.5 py-2 rounded-sm text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+            className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
           >
             <span className="flex items-center space-x-2">
               <User className="w-3.5 h-3.5" />
@@ -296,7 +296,7 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
       </div>
 
       {/* Main Content Area */}
-      <div className="md:col-span-3 space-y-6">
+      <div className="md:col-span-3 spatial-panel rounded-3xl p-6 sm:p-8 space-y-6">
         {message && (
           <div className={`p-4 rounded-xl text-xs flex items-center space-x-2 ${
             message.type === "success"
@@ -351,14 +351,14 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
 
             {/* Display Name */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">Display Name</label>
+              <label className="text-xs font-bold text-foreground uppercase tracking-wider">Display Name</label>
               <input
                 type="text"
                 required
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
                 placeholder="Your Public Name"
-                className="w-full p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-sm text-zinc-900 dark:text-zinc-100 font-medium focus:outline-none focus:border-blue-500 transition-colors shadow-xs"
+                className="w-full p-3 rounded-xl spatial-inset text-sm text-foreground font-medium focus:outline-none focus:border-blue-500 transition-colors"
               />
             </div>
 
@@ -381,7 +381,7 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
                   value={username}
                   onChange={(e) => setUsername(e.target.value.toLowerCase().trim())}
                   placeholder="handle_name"
-                  className="w-full pl-8 pr-10 py-2.5 rounded-xl bg-card border border-border text-sm focus:outline-none focus:border-blue-500 font-mono"
+                  className="w-full pl-8 pr-10 py-2.5 rounded-xl spatial-inset text-sm text-foreground focus:outline-none focus:border-blue-500 font-mono"
                 />
                 <div className="absolute right-3 top-3">
                   {usernameStatus.checking && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />}
@@ -433,14 +433,14 @@ export function SettingsForm({ user, activity }: SettingsFormProps) {
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Share your interests in software, astrophysics, or literature..."
-                className="w-full p-3 rounded-xl bg-card border border-border text-sm focus:outline-none focus:border-blue-500 min-h-[100px]"
+                className="w-full p-3 rounded-xl spatial-inset text-sm text-foreground focus:outline-none focus:border-blue-500 min-h-[100px]"
               />
             </div>
 
             <button
               type="submit"
               disabled={saving || usernameStatus.checking || (usernameStatus.error ? true : false)}
-              className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-md disabled:opacity-50"
+              className="px-6 py-2.5 rounded-full bg-primary hover:bg-blue-500 text-primary-foreground font-semibold text-xs transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
             >
               {saving ? "Saving Changes..." : "Save Profile"}
             </button>

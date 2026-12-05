@@ -137,7 +137,7 @@ export function StudioLayoutClient({ children }: { children: React.ReactNode }) 
         isDragging,
       }}
     >
-      <div className="flex flex-col h-screen overflow-hidden bg-zinc-950 text-zinc-100 font-sans selection:bg-blue-600 selection:text-white">
+      <div className="flex flex-col h-screen overflow-hidden bg-[#0b0e14] text-zinc-100 font-sans selection:bg-blue-600 selection:text-white">
         <StudioHeader />
 
         <div className="flex flex-1 overflow-hidden relative">
@@ -187,7 +187,7 @@ export function StudioLayoutClient({ children }: { children: React.ReactNode }) 
             </div>
           </div>
 
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto bg-zinc-950 w-full min-w-0">
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto bg-transparent w-full min-w-0">
             {children}
           </main>
         </div>

@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { SessionProvider } from "next-auth/react";
 import { ClientLayoutWrapper } from "@/components/layout/ClientLayoutWrapper";
+import { getBaseUrl } from "@/lib/utils";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -26,8 +27,6 @@ const devanagari = Noto_Serif_Devanagari({
   subsets: ["devanagari"],
   variable: "--font-devanagari",
 });
-
-import { getBaseUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
@@ -87,15 +86,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${newsreader.variable} ${firaCode.variable} ${devanagari.variable}`}
     >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body suppressHydrationWarning className="antialiased selection:bg-blue-500 selection:text-white">
+      <body suppressHydrationWarning className="antialiased selection:bg-blue-500/90 selection:text-white spatial-canvas">
         <SessionProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <ClientLayoutWrapper>{children}</ClientLayoutWrapper>

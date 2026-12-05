@@ -134,61 +134,62 @@ export function SearchPageView() {
   const totalResults = posts.length + authors.length + tags.length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
-      {/* Header */}
-      <div className="space-y-4 max-w-3xl">
-        <span className="text-xs font-medium tracking-wider text-muted-foreground">
-          Index
-        </span>
-        <h1 className="font-serif-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-foreground">
-          Search the Archive
-        </h1>
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          Search all technical publications, essays, scientific explainers, poetry, and author profiles across the platform.
-        </p>
-      </div>
-
-      {/* Main Search Input */}
-      <div className="space-y-4 max-w-3xl">
-        <div className="relative flex items-center bg-secondary/40 border border-border rounded-sm p-2 transition-colors focus-within:border-foreground">
-          <Search className="w-5 h-5 ml-3 text-muted-foreground shrink-0" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => handleSearchSubmit(e.target.value)}
-            placeholder="Search topics, #tags, @authors, or keywords..."
-            className="w-full bg-transparent px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
-            autoFocus
-          />
-          {query && (
-            <button
-              onClick={() => handleSearchSubmit("")}
-              className="p-2 text-muted-foreground hover:text-foreground transition-colors mr-1"
-              aria-label="Clear search input"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 space-y-10 min-h-screen">
+      {/* Spatial Header + Search Input */}
+      <div className="spatial-panel rounded-3xl p-6 sm:p-10 space-y-6">
+        <div className="space-y-3 max-w-3xl">
+          <span className="inline-block px-3 py-1 rounded-full spatial-inset text-xs font-medium tracking-wider text-muted-foreground">
+            Index
+          </span>
+          <h1 className="font-serif-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-foreground">
+            Search the Archive
+          </h1>
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            Search all technical publications, essays, scientific explainers, poetry, and author profiles across the platform.
+          </p>
         </div>
 
-        {/* Filter Tags */}
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span>Explore:</span>
-          {POPULAR_TAGS.map((tag) => (
-            <button
-              key={tag}
-              onClick={() => handleSearchSubmit(tag)}
-              className={cn(
-                "px-2.5 py-1 rounded-sm transition-colors",
-                query === tag
-                  ? "bg-foreground text-background font-medium"
-                  : "bg-secondary/60 text-foreground hover:bg-secondary"
-              )}
-            >
-              {tag}
-            </button>
-          ))}
+        <div className="space-y-4 max-w-3xl">
+          <div className="relative flex items-center spatial-inset rounded-2xl p-2 transition-colors focus-within:border-blue-500">
+            <Search className="w-5 h-5 ml-3 text-muted-foreground shrink-0" />
+            <input
+              ref={inputRef}
+              type="text"
+              value={query}
+              onChange={(e) => handleSearchSubmit(e.target.value)}
+              placeholder="Search topics, #tags, @authors, or keywords..."
+              className="w-full bg-transparent px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
+              autoFocus
+            />
+            {query && (
+              <button
+                onClick={() => handleSearchSubmit("")}
+                className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors mr-1"
+                aria-label="Clear search input"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          {/* Filter Tags */}
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            <span>Explore:</span>
+            {POPULAR_TAGS.map((tag) => (
+              <button
+                key={tag}
+                onClick={() => handleSearchSubmit(tag)}
+                className={cn(
+                  "px-3 py-1 rounded-full transition-colors cursor-pointer",
+                  query === tag
+                    ? "bg-primary text-primary-foreground font-medium"
+                    : "spatial-inset text-foreground hover:bg-black/5 dark:hover:bg-white/10"
+                )}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -201,7 +202,7 @@ export function SearchPageView() {
         )}
 
         {!loading && query && totalResults === 0 && (
-          <div className="py-20 text-center space-y-2 max-w-md mx-auto bg-secondary/30 rounded-sm p-8">
+          <div className="py-20 text-center space-y-2 max-w-md mx-auto spatial-panel rounded-3xl p-8">
             <h2 className="text-base font-medium text-foreground">
               No matching publications found
             </h2>
@@ -212,23 +213,23 @@ export function SearchPageView() {
         )}
 
         {!loading && !query && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-6 border-t border-border pt-10">
-            <div className="space-y-2">
-              <h3 className="font-medium text-sm text-foreground">Tag Classification</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="spatial-panel rounded-2xl p-6 space-y-2">
+              <h3 className="font-semibold text-sm text-foreground">Tag Classification</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Filter by topic using #tag (such as #technology, #ai, or #nextjs).
               </p>
             </div>
 
-            <div className="space-y-2">
-              <h3 className="font-medium text-sm text-foreground">Author Discovery</h3>
+            <div className="spatial-panel rounded-2xl p-6 space-y-2">
+              <h3 className="font-semibold text-sm text-foreground">Author Discovery</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Locate specific writers and dispatches using @username.
               </p>
             </div>
 
-            <div className="space-y-2">
-              <h3 className="font-medium text-sm text-foreground">Full Text Search</h3>
+            <div className="spatial-panel rounded-2xl p-6 space-y-2">
+              <h3 className="font-semibold text-sm text-foreground">Full Text Search</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Queries search full article contents, quotes, and technical breakdowns simultaneously.
               </p>
@@ -249,7 +250,7 @@ export function SearchPageView() {
                     <Link
                       key={author.id}
                       href={`/${author.username}`}
-                      className="flex items-center space-x-3 p-3 rounded-sm hover:bg-secondary/60 transition-colors group border border-border"
+                      className="flex items-center space-x-3 p-3.5 rounded-2xl spatial-card group"
                     >
                       <div className="relative w-10 h-10 rounded-full overflow-hidden bg-muted border border-border shrink-0">
                         <Image
@@ -283,7 +284,7 @@ export function SearchPageView() {
                     <button
                       key={tag.id}
                       onClick={() => handleSearchSubmit(`#${tag.name}`)}
-                      className="px-3 py-1.5 rounded-sm bg-secondary text-foreground text-xs hover:bg-secondary/80 transition-colors"
+                      className="px-3.5 py-1.5 rounded-full spatial-panel text-foreground text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                     >
                       #{tag.name} <span className="text-muted-foreground">({tag.postCount})</span>
                     </button>
@@ -303,16 +304,16 @@ export function SearchPageView() {
                   </div>
 
                   {/* Section Filters */}
-                  <div className="flex items-center space-x-1.5 overflow-x-auto">
+                  <div className="flex items-center space-x-1.5 overflow-x-auto p-1 rounded-full spatial-inset">
                     {SECTIONS.map((sec) => (
                       <button
                         key={sec.id}
                         onClick={() => setSelectedSection(sec.id)}
                         className={cn(
-                          "px-2.5 py-1 rounded-sm text-xs transition-colors",
+                          "px-3 py-1 rounded-full text-xs transition-colors cursor-pointer whitespace-nowrap",
                           selectedSection === sec.id
-                            ? "bg-foreground text-background font-medium"
-                            : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                            ? "bg-white/90 dark:bg-white/15 text-foreground font-semibold shadow-xs"
+                            : "text-muted-foreground hover:text-foreground"
                         )}
                       >
                         {sec.label}

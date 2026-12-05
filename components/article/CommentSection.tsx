@@ -62,7 +62,10 @@ export function CommentSection({
   const userEmail = session?.user?.email?.toLowerCase();
   const isLoggedIn = !!session?.user || initialIsLoggedIn;
   const currentUserId = session?.user?.id || initialCurrentUserId;
-  const isAdmin = (session?.user as any)?.role === "ADMIN" || userEmail === "prasoon7pathak@gmail.com" || initialIsAdmin;
+  const isAdmin =
+    (session?.user as any)?.role === "ADMIN" ||
+    userEmail === "prasoon7pathak@gmail.com" ||
+    initialIsAdmin;
   const [commentList, setCommentList] = useState<CommentItem[]>(initialComments);
   const [content, setContent] = useState("");
   const [replyTarget, setReplyTarget] = useState<ReplyTarget | null>(null);
@@ -75,12 +78,10 @@ export function CommentSection({
     likedUsers: Array<{ id: string; name?: string | null; username?: string | null; avatarUrl?: string | null }>;
   } | null>(null);
 
-  // Sync initialComments when server updates
   useEffect(() => {
     setCommentList(initialComments);
   }, [initialComments]);
 
-  // Mention autocomplete state
   const [mentionQuery, setMentionQuery] = useState<string | null>(null);
   const [mentionSuggestions, setMentionSuggestions] = useState<MentionUser[]>([]);
   const [activeInput, setActiveInput] = useState<"main" | "reply" | "edit" | null>(null);
@@ -88,7 +89,6 @@ export function CommentSection({
   const mainInputRef = useRef<HTMLTextAreaElement>(null);
   const editInputRef = useRef<HTMLTextAreaElement>(null);
 
-  // Search mentionable users
   useEffect(() => {
     if (mentionQuery === null) {
       setMentionSuggestions([]);
@@ -110,7 +110,6 @@ export function CommentSection({
     return () => clearTimeout(timer);
   }, [mentionQuery]);
 
-  // Handle typing to detect @mention
   const handleInputChange = (
     text: string,
     target: "main" | "reply" | "edit",
@@ -146,7 +145,7 @@ export function CommentSection({
     const textAfterCursor = text.slice(cursorPos);
 
     const words = textBeforeCursor.split(/\s+/);
-    words.pop(); // remove partial @query
+    words.pop();
     const newPrefix = words.length > 0 ? words.join(" ") + " " : "";
     const newText = `${newPrefix}@${user.username} ${textAfterCursor}`;
 
@@ -189,14 +188,12 @@ export function CommentSection({
     }, 100);
   };
 
-  // Submit Edit with Optimistic UI update
   const handleSaveEdit = async (commentId: string) => {
     if (!editContent.trim()) return;
 
     const trimmed = editContent.trim();
     const prevList = [...commentList];
 
-    // Optimistically update
     const updatedList = commentList.map((c) => {
       if (c.id === commentId) {
         return { ...c, content: trimmed, updatedAt: new Date() };
@@ -223,7 +220,6 @@ export function CommentSection({
     }
   };
 
-  // Delete comment / reply
   const handleDeleteComment = async (commentId: string) => {
     if (!confirm("Are you sure you want to delete this reply?")) return;
 
@@ -245,7 +241,6 @@ export function CommentSection({
     }
   };
 
-  // Like / Unlike comment or reply
   const handleLikeComment = async (commentId: string) => {
     if (!isLoggedIn) {
       router.push("/login");
@@ -303,7 +298,6 @@ export function CommentSection({
     }
   };
 
-  // Submit New Comment or Reply
   const handleSubmit = async (
     e: React.FormEvent,
     targetCommentId?: string,
@@ -329,7 +323,6 @@ export function CommentSection({
       }
       setMentionQuery(null);
 
-      // Optimistically append newly added comment
       if (res?.comment) {
         if (rootCommentId) {
           setCommentList((prev) =>
@@ -370,14 +363,12 @@ export function CommentSection({
     }
   };
 
-  // Check if current user can edit a comment (strictly only the author can edit their own comment)
   const canEdit = (comment: CommentItem) => {
     if (!isLoggedIn || !currentUserId) return false;
     const authorId = comment.userId || comment.user?.id;
     return Boolean(authorId && currentUserId === authorId);
   };
 
-  // Render text with clickable @mentions
   const renderFormattedContent = (text: string) => {
     const parts = text.split(/(@[a-zA-Z0-9_-]+)/g);
     return parts.map((part, index) => {
@@ -387,7 +378,7 @@ export function CommentSection({
           <Link
             key={index}
             href={`/${username}`}
-            className="inline-flex items-center text-blue-700 dark:text-blue-300 font-semibold hover:underline bg-blue-100/80 dark:bg-blue-950/60 px-1.5 py-0.5 rounded text-xs mx-0.5 border border-blue-300/80 dark:border-blue-800/60 transition-colors"
+            className="inline-flex items-center text-blue-700 dark:text-blue-300 font-semibold hover:underline bg-blue-500/10 px-1.5 py-0.5 rounded-md text-xs mx-0.5 border border-blue-500/20 transition-colors"
           >
             {part}
           </Link>
@@ -400,7 +391,7 @@ export function CommentSection({
   const renderReplyForm = (target: ReplyTarget) => (
     <form
       onSubmit={(e) => handleSubmit(e, target.targetCommentId, target.rootCommentId)}
-      className="pl-8.5 pt-2 space-y-2 relative animate-in fade-in duration-150"
+      className="pl-8 pt-2 space-y-2 relative animate-in fade-in duration-150"
     >
       <div className="relative">
         <textarea
@@ -408,13 +399,12 @@ export function CommentSection({
           value={replyContent}
           onChange={(e) => handleInputChange(e.target.value, "reply", e.target)}
           placeholder={`Write a reply to ${target.authorUsername ? `@${target.authorUsername}` : target.authorName || "comment"}... (type @ to tag someone)`}
-          className="w-full p-3 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none resize-none min-h-[75px]"
+          className="w-full p-3 rounded-xl spatial-inset text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue-500 resize-none min-h-[75px]"
         />
 
-        {/* Mention Suggestions Dropdown for Reply */}
         {activeInput === "reply" && mentionSuggestions.length > 0 && (
-          <div className="absolute left-2 bottom-full mb-1 w-64 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl z-30 overflow-hidden py-1">
-            <p className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 bg-zinc-100/50 dark:bg-zinc-800/50">
+          <div className="absolute left-2 bottom-full mb-1 w-64 spatial-panel-strong rounded-2xl z-30 overflow-hidden py-1">
+            <p className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-muted-foreground border-b border-border">
               Tag a reader
             </p>
             {mentionSuggestions.map((u) => (
@@ -422,9 +412,9 @@ export function CommentSection({
                 key={u.id}
                 type="button"
                 onClick={() => insertMention(u)}
-                className="flex items-center space-x-2.5 w-full px-3 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-left transition-colors"
+                className="flex items-center space-x-2.5 w-full px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/10 text-left transition-colors"
               >
-                <div className="relative w-6 h-6 rounded-full overflow-hidden bg-zinc-800 shrink-0">
+                <div className="relative w-6 h-6 rounded-full overflow-hidden bg-muted shrink-0">
                   <Image
                     src={getSafeAvatarUrl(u.avatar, u.username)}
                     alt={u.displayName}
@@ -433,7 +423,7 @@ export function CommentSection({
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">{u.displayName}</p>
+                  <p className="text-xs font-semibold text-foreground truncate">{u.displayName}</p>
                   <p className="text-[10px] font-mono text-blue-600 dark:text-blue-400">@{u.username}</p>
                 </div>
               </button>
@@ -449,14 +439,14 @@ export function CommentSection({
             setReplyTarget(null);
             setMentionQuery(null);
           }}
-          className="px-3 py-1 text-xs text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
+          className="px-3 py-1 text-xs text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 rounded-full"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={submitting || !replyContent.trim()}
-          className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold active:scale-95 transition-colors disabled:opacity-50"
+          className="px-4 py-1 bg-primary hover:bg-blue-500 text-primary-foreground rounded-full text-xs font-semibold active:scale-95 transition-colors disabled:opacity-50"
         >
           {submitting ? "Sending..." : "Send Reply"}
         </button>
@@ -470,11 +460,11 @@ export function CommentSection({
   );
 
   return (
-    <section id="comments" className="mt-16 pt-10 border-t border-border space-y-8 max-w-3xl mx-auto">
+    <section id="comments" className="mt-10 pt-8 border-t border-border space-y-8 max-w-3xl mx-auto">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <MessageSquare className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-          <h3 className="font-serif-editorial text-2xl font-bold text-foreground">
+          <h3 className="font-serif-editorial text-2xl font-semibold text-foreground">
             Discussion ({totalCommentsCount})
           </h3>
         </div>
@@ -493,14 +483,13 @@ export function CommentSection({
               value={content}
               onChange={(e) => handleInputChange(e.target.value, "main", e.target)}
               placeholder="Share your thoughts or observations... (type @ to tag someone)"
-              className="w-full p-4 rounded-xl bg-card border border-border focus:border-blue-500 focus:outline-none text-sm text-foreground placeholder:text-muted-foreground resize-y min-h-[100px]"
+              className="w-full p-4 rounded-2xl spatial-inset focus:border-blue-500 focus:outline-none text-sm text-foreground placeholder:text-muted-foreground resize-y min-h-[100px]"
               maxLength={2000}
             />
 
-            {/* Mention Suggestions Dropdown for Main */}
             {activeInput === "main" && mentionSuggestions.length > 0 && (
-              <div className="absolute left-3 bottom-full mb-1 w-64 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl z-30 overflow-hidden py-1">
-                <p className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-muted-foreground bg-muted/30">
+              <div className="absolute left-3 bottom-full mb-1 w-64 spatial-panel-strong rounded-2xl z-30 overflow-hidden py-1">
+                <p className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-muted-foreground border-b border-border">
                   Tag a reader
                 </p>
                 {mentionSuggestions.map((u) => (
@@ -508,9 +497,9 @@ export function CommentSection({
                     key={u.id}
                     type="button"
                     onClick={() => insertMention(u)}
-                    className="flex items-center space-x-2.5 w-full px-3 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-left transition-colors"
+                    className="flex items-center space-x-2.5 w-full px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/10 text-left transition-colors"
                   >
-                    <div className="relative w-6 h-6 rounded-full overflow-hidden bg-zinc-800 shrink-0">
+                    <div className="relative w-6 h-6 rounded-full overflow-hidden bg-muted shrink-0">
                       <Image
                         src={getSafeAvatarUrl(u.avatar, u.username)}
                         alt={u.displayName}
@@ -532,7 +521,7 @@ export function CommentSection({
             <button
               type="submit"
               disabled={submitting || !content.trim()}
-              className="inline-flex items-center space-x-2 px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition-colors disabled:opacity-50 active:scale-95 shadow-xs"
+              className="inline-flex items-center space-x-2 px-5 py-2 rounded-full bg-primary hover:bg-blue-500 text-primary-foreground font-medium text-xs transition-colors disabled:opacity-50 active:scale-95 shadow-xs cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{submitting ? "Posting..." : "Post Comment"}</span>
@@ -540,11 +529,11 @@ export function CommentSection({
           </div>
         </form>
       ) : (
-        <div className="p-6 rounded-xl bg-muted/50 border border-border text-center space-y-2">
+        <div className="p-6 rounded-2xl spatial-inset text-center space-y-3">
           <p className="text-sm text-muted-foreground">Sign in to join the discussion, reply, and tag authors.</p>
           <button
             onClick={() => router.push("/login")}
-            className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors active:scale-95"
+            className="px-5 py-2 text-xs font-semibold text-primary-foreground bg-primary hover:bg-blue-500 rounded-full transition-colors active:scale-95 cursor-pointer"
           >
             Sign In
           </button>
@@ -552,7 +541,7 @@ export function CommentSection({
       )}
 
       {/* Comments List */}
-      <div className="space-y-4 pt-4">
+      <div className="space-y-4 pt-2">
         {commentList.length === 0 ? (
           <p className="text-sm text-muted-foreground italic text-center py-6">
             No comments yet. Be the first to start the discussion!
@@ -561,59 +550,64 @@ export function CommentSection({
           commentList.map((comment) => {
             const author = comment.user.profile?.displayName || comment.user.name || "Reader";
             const username = comment.user.profile?.username;
-            const avatar = comment.user.profile?.avatarUrl || `https://api.dicebear.com/9.x/adventurer/svg?seed=${username || author}`;
+            const avatar =
+              comment.user.profile?.avatarUrl ||
+              `https://api.dicebear.com/9.x/adventurer/svg?seed=${username || author}`;
             const isEditing = editingCommentId === comment.id;
             const userCanEdit = canEdit(comment);
-            const isEdited = comment.updatedAt && new Date(comment.updatedAt).getTime() - new Date(comment.createdAt).getTime() > 1000;
+            const isEdited =
+              comment.updatedAt &&
+              new Date(comment.updatedAt).getTime() - new Date(comment.createdAt).getTime() > 1000;
 
             return (
-              <div key={comment.id} className="space-y-3 bg-card p-4 rounded-xl border border-border/60">
+              <div key={comment.id} className="space-y-3 spatial-inset p-4 sm:p-5 rounded-2xl">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center space-x-2.5">
-                    <div className="relative w-7 h-7 rounded-full overflow-hidden bg-zinc-100 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-800">
+                    <div className="relative w-7 h-7 rounded-full overflow-hidden bg-muted shrink-0 border border-border">
                       <Image src={getSafeAvatarUrl(avatar, username || author)} alt={author} fill className="object-cover" />
                     </div>
                     <div>
                       {username ? (
-                        <Link href={`/${username}`} className="font-bold text-zinc-950 dark:text-zinc-50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                          {author} <span className="font-mono text-zinc-600 dark:text-zinc-400 font-medium">@{username}</span>
+                        <Link
+                          href={`/${username}`}
+                          className="font-semibold text-foreground hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                        >
+                          {author} <span className="font-mono text-muted-foreground font-normal">@{username}</span>
                         </Link>
                       ) : (
-                        <span className="font-bold text-zinc-950 dark:text-zinc-50">{author}</span>
+                        <span className="font-semibold text-foreground">{author}</span>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-2 text-zinc-600 dark:text-zinc-400 text-[11px]">
+                  <div className="flex items-center space-x-2 text-muted-foreground text-[11px]">
                     <span>{formatDate(comment.createdAt)}</span>
-                    {isEdited && <span className="italic text-zinc-500 dark:text-zinc-400 text-[10px]">(edited)</span>}
+                    {isEdited && <span className="italic text-[10px]">(edited)</span>}
                   </div>
                 </div>
 
-                {/* Comment Body or Edit Form */}
                 {isEditing ? (
-                  <div className="pl-8.5 pt-1 space-y-2 relative">
+                  <div className="pl-9 pt-1 space-y-2 relative">
                     <textarea
                       ref={editInputRef}
                       value={editContent}
                       onChange={(e) => handleInputChange(e.target.value, "edit", e.target)}
-                      className="w-full p-3 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none resize-y min-h-[80px]"
+                      className="w-full p-3 rounded-xl spatial-panel text-xs text-foreground focus:outline-none resize-y min-h-[80px]"
                     />
 
-                    {/* Mention Dropdown for Edit */}
                     {activeInput === "edit" && mentionSuggestions.length > 0 && (
-                      <div className="absolute left-2 bottom-full mb-1 w-64 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl z-30 overflow-hidden py-1">
+                      <div className="absolute left-2 bottom-full mb-1 w-64 spatial-panel-strong rounded-2xl z-30 overflow-hidden py-1">
                         {mentionSuggestions.map((u) => (
                           <button
                             key={u.id}
                             type="button"
                             onClick={() => insertMention(u)}
-                            className="flex items-center space-x-2.5 w-full px-3 py-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-left transition-colors"
+                            className="flex items-center space-x-2.5 w-full px-3 py-1.5 hover:bg-black/5 dark:hover:bg-white/10 text-left transition-colors"
                           >
-                            <div className="relative w-5 h-5 rounded-full overflow-hidden bg-zinc-800 shrink-0">
+                            <div className="relative w-5 h-5 rounded-full overflow-hidden bg-muted shrink-0">
                               <Image src={getSafeAvatarUrl(u.avatar, u.username)} alt={u.displayName} fill className="object-cover" />
                             </div>
-                            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">@{u.username}</span>
+                            <span className="text-xs font-semibold text-foreground">@{u.username}</span>
                           </button>
                         ))}
                       </div>
@@ -633,7 +627,7 @@ export function CommentSection({
                         <button
                           type="button"
                           onClick={() => setEditingCommentId(null)}
-                          className="px-3 py-1 text-xs text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
+                          className="px-3 py-1 text-xs text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 rounded-full"
                         >
                           Cancel
                         </button>
@@ -641,7 +635,7 @@ export function CommentSection({
                           type="button"
                           onClick={() => handleSaveEdit(comment.id)}
                           disabled={!editContent.trim()}
-                          className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold active:scale-95 transition-colors flex items-center space-x-1"
+                          className="px-3 py-1 bg-primary hover:bg-blue-500 text-primary-foreground rounded-full text-xs font-semibold active:scale-95 transition-colors flex items-center space-x-1"
                         >
                           <Check className="w-3 h-3" />
                           <span>Save</span>
@@ -650,23 +644,21 @@ export function CommentSection({
                     </div>
                   </div>
                 ) : (
-                  <div className="text-sm text-zinc-900 dark:text-zinc-100 leading-relaxed whitespace-pre-line pl-8.5">
+                  <div className="text-sm text-foreground/95 leading-relaxed whitespace-pre-line pl-9">
                     {renderFormattedContent(comment.content)}
                   </div>
                 )}
 
-                {/* Like, Reply and Edit Action buttons */}
                 {!isEditing && (
-                  <div className="pl-8.5 flex items-center space-x-4 pt-1">
-                    {/* Like button & likers trigger */}
+                  <div className="pl-9 flex items-center space-x-4 pt-1">
                     <div className="inline-flex items-center space-x-1">
                       <button
                         type="button"
                         onClick={() => handleLikeComment(comment.id)}
-                        className={`inline-flex items-center space-x-1 text-xs font-medium transition-colors ${
+                        className={`inline-flex items-center space-x-1 text-xs font-medium transition-colors cursor-pointer ${
                           comment.isLiked
                             ? "text-rose-600 dark:text-rose-400 font-semibold"
-                            : "text-zinc-500 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400"
+                            : "text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
                         }`}
                         title={comment.isLiked ? "Unlike comment" : "Like comment"}
                       >
@@ -681,7 +673,7 @@ export function CommentSection({
                               likedUsers: comment.likedUsers || [],
                             })
                           }
-                          className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:underline"
+                          className="text-xs font-semibold text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400 hover:underline"
                           title="View who liked this comment"
                         >
                           {comment.likesCount}
@@ -689,7 +681,6 @@ export function CommentSection({
                       )}
                     </div>
 
-                    {/* Reply button */}
                     {isLoggedIn ? (
                       <button
                         type="button"
@@ -705,7 +696,7 @@ export function CommentSection({
                             });
                           }
                         }}
-                        className="text-xs text-blue-600 dark:text-blue-400 font-medium hover:underline inline-flex items-center space-x-1"
+                        className="text-xs text-blue-600 dark:text-blue-400 font-medium hover:underline inline-flex items-center space-x-1 cursor-pointer"
                       >
                         <CornerDownRight className="w-3 h-3" />
                         <span>Reply {username ? `@${username}` : ""}</span>
@@ -714,70 +705,79 @@ export function CommentSection({
                       <button
                         type="button"
                         onClick={() => router.push("/login")}
-                        className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium inline-flex items-center space-x-1"
+                        className="text-xs text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 font-medium inline-flex items-center space-x-1 cursor-pointer"
                       >
                         <CornerDownRight className="w-3 h-3" />
                         <span>Reply</span>
                       </button>
                     )}
 
-                    {/* Edit button */}
                     {userCanEdit && (
                       <button
                         type="button"
                         onClick={() => handleStartEdit(comment)}
-                        className="text-xs text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 font-medium inline-flex items-center space-x-1 transition-colors"
+                        className="text-xs text-muted-foreground hover:text-foreground font-medium inline-flex items-center space-x-1 transition-colors cursor-pointer"
                       >
                         <Edit3 className="w-3 h-3" />
                         <span>Edit</span>
                       </button>
                     )}
+
+                    {isAdmin && !userCanEdit && (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteComment(comment.id)}
+                        className="text-xs text-rose-500 hover:text-rose-600 font-medium inline-flex items-center space-x-1 transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        <span>Remove</span>
+                      </button>
+                    )}
                   </div>
                 )}
 
-                {/* Reply Input Form directly under top comment */}
                 {replyTarget?.targetCommentId === comment.id && renderReplyForm(replyTarget)}
 
-                {/* Nested Replies */}
                 {comment.replies && comment.replies.length > 0 && (
-                  <div className="pl-8.5 pt-3 space-y-3 border-l-2 border-zinc-200 dark:border-zinc-800 ml-3">
+                  <div className="pl-6 pt-2 space-y-2.5 border-l border-border ml-3">
                     {comment.replies.map((reply) => {
                       const repAuthor = reply.user.profile?.displayName || reply.user.name || "Reader";
                       const repUsername = reply.user.profile?.username;
                       const repAvatar = reply.user.profile?.avatarUrl;
                       const isRepEditing = editingCommentId === reply.id;
                       const repCanEdit = canEdit(reply);
-                      const isRepEdited = reply.updatedAt && new Date(reply.updatedAt).getTime() - new Date(reply.createdAt).getTime() > 1000;
+                      const isRepEdited =
+                        reply.updatedAt &&
+                        new Date(reply.updatedAt).getTime() - new Date(reply.createdAt).getTime() > 1000;
 
                       return (
-                        <div key={reply.id} className="space-y-1.5 bg-zinc-50/80 dark:bg-zinc-900/60 p-3 rounded-lg border border-zinc-200/80 dark:border-zinc-800/60">
+                        <div key={reply.id} className="space-y-1.5 spatial-panel p-3.5 rounded-xl">
                           <div className="flex items-center justify-between text-[11px]">
                             <div className="flex items-center space-x-2">
-                              <div className="relative w-5 h-5 rounded-full overflow-hidden bg-zinc-100 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-800">
+                              <div className="relative w-5 h-5 rounded-full overflow-hidden bg-muted shrink-0 border border-border">
                                 <Image src={getSafeAvatarUrl(repAvatar, repUsername || repAuthor)} alt={repAuthor} fill className="object-cover" />
                               </div>
                               {repUsername ? (
-                                <Link href={`/${repUsername}`} className="font-bold text-zinc-950 dark:text-zinc-50 hover:underline">
-                                  {repAuthor} <span className="font-mono text-zinc-600 dark:text-zinc-400 font-medium">@{repUsername}</span>
+                                <Link href={`/${repUsername}`} className="font-semibold text-foreground hover:underline">
+                                  {repAuthor} <span className="font-mono text-muted-foreground font-normal">@{repUsername}</span>
                                 </Link>
                               ) : (
-                                <span className="font-bold text-zinc-950 dark:text-zinc-50">{repAuthor}</span>
+                                <span className="font-semibold text-foreground">{repAuthor}</span>
                               )}
                             </div>
-                            <div className="flex items-center space-x-1.5 text-zinc-600 dark:text-zinc-400">
+                            <div className="flex items-center space-x-1.5 text-muted-foreground">
                               <span>{formatDate(reply.createdAt)}</span>
-                              {isRepEdited && <span className="italic text-zinc-500 dark:text-zinc-400 text-[9px]">(edited)</span>}
+                              {isRepEdited && <span className="italic text-[9px]">(edited)</span>}
                             </div>
                           </div>
 
-                          {/* Reply Body or Edit Form */}
                           {isRepEditing ? (
                             <div className="pl-7 pt-1 space-y-2 relative">
                               <textarea
                                 ref={editInputRef}
                                 value={editContent}
                                 onChange={(e) => handleInputChange(e.target.value, "edit", e.target)}
-                                className="w-full p-2.5 rounded-lg bg-card border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none resize-y min-h-[60px]"
+                                className="w-full p-2.5 rounded-xl spatial-inset text-xs text-foreground focus:outline-none resize-y min-h-[60px]"
                               />
 
                               <div className="flex items-center justify-between">
@@ -794,7 +794,7 @@ export function CommentSection({
                                   <button
                                     type="button"
                                     onClick={() => setEditingCommentId(null)}
-                                    className="px-2.5 py-0.5 text-xs text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
+                                    className="px-2.5 py-0.5 text-xs text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 rounded-full"
                                   >
                                     Cancel
                                   </button>
@@ -802,7 +802,7 @@ export function CommentSection({
                                     type="button"
                                     onClick={() => handleSaveEdit(reply.id)}
                                     disabled={!editContent.trim()}
-                                    className="px-2.5 py-0.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold active:scale-95 transition-colors"
+                                    className="px-3 py-0.5 bg-primary hover:bg-blue-500 text-primary-foreground rounded-full text-xs font-semibold active:scale-95 transition-colors"
                                   >
                                     Save
                                   </button>
@@ -811,20 +811,19 @@ export function CommentSection({
                             </div>
                           ) : (
                             <>
-                              <div className="text-xs text-zinc-800 dark:text-zinc-200 leading-relaxed pl-7 whitespace-pre-line">
+                              <div className="text-xs text-foreground/90 leading-relaxed pl-7 whitespace-pre-line">
                                 {renderFormattedContent(reply.content)}
                               </div>
 
-                              {/* Actions for reply: Like, Reply, Edit */}
                               <div className="pl-7 pt-1 flex items-center space-x-3">
                                 <div className="inline-flex items-center space-x-1">
                                   <button
                                     type="button"
                                     onClick={() => handleLikeComment(reply.id)}
-                                    className={`inline-flex items-center space-x-1 text-[11px] font-medium transition-colors ${
+                                    className={`inline-flex items-center space-x-1 text-[11px] font-medium transition-colors cursor-pointer ${
                                       reply.isLiked
                                         ? "text-rose-600 dark:text-rose-400 font-semibold"
-                                        : "text-zinc-500 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400"
+                                        : "text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
                                     }`}
                                     title={reply.isLiked ? "Unlike reply" : "Like reply"}
                                   >
@@ -839,7 +838,7 @@ export function CommentSection({
                                           likedUsers: reply.likedUsers || [],
                                         })
                                       }
-                                      className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:underline"
+                                      className="text-[11px] font-semibold text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400 hover:underline"
                                       title="View who liked this reply"
                                     >
                                       {reply.likesCount}
@@ -847,7 +846,6 @@ export function CommentSection({
                                   )}
                                 </div>
 
-                                {/* Reply button on nested reply */}
                                 {isLoggedIn ? (
                                   <button
                                     type="button"
@@ -863,7 +861,7 @@ export function CommentSection({
                                         });
                                       }
                                     }}
-                                    className="text-[11px] text-blue-600 dark:text-blue-400 font-medium hover:underline inline-flex items-center space-x-1"
+                                    className="text-[11px] text-blue-600 dark:text-blue-400 font-medium hover:underline inline-flex items-center space-x-1 cursor-pointer"
                                   >
                                     <CornerDownRight className="w-2.5 h-2.5" />
                                     <span>Reply {repUsername ? `@${repUsername}` : ""}</span>
@@ -872,7 +870,7 @@ export function CommentSection({
                                   <button
                                     type="button"
                                     onClick={() => router.push("/login")}
-                                    className="text-[11px] text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium inline-flex items-center space-x-1"
+                                    className="text-[11px] text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 font-medium inline-flex items-center space-x-1 cursor-pointer"
                                   >
                                     <CornerDownRight className="w-2.5 h-2.5" />
                                     <span>Reply</span>
@@ -883,7 +881,7 @@ export function CommentSection({
                                   <button
                                     type="button"
                                     onClick={() => handleStartEdit(reply)}
-                                    className="text-[11px] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 inline-flex items-center space-x-1 transition-colors"
+                                    className="text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center space-x-1 transition-colors cursor-pointer"
                                   >
                                     <Edit3 className="w-2.5 h-2.5" />
                                     <span>Edit</span>
@@ -893,7 +891,6 @@ export function CommentSection({
                             </>
                           )}
 
-                          {/* Reply Input Form directly under this nested reply */}
                           {replyTarget?.targetCommentId === reply.id && renderReplyForm(replyTarget)}
                         </div>
                       );
@@ -906,20 +903,20 @@ export function CommentSection({
         )}
       </div>
 
-      {/* Likers Modal for Comments & Replies */}
+      {/* Likers Modal */}
       {likersModalData && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="w-full max-w-sm rounded-2xl bg-card border border-border shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
-            <div className="px-4 py-3 bg-muted/40 border-b border-border flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
+          <div className="w-full max-w-sm rounded-2xl spatial-panel-strong overflow-hidden animate-in zoom-in-95 duration-150">
+            <div className="px-4 py-3 border-b border-border flex items-center justify-between">
               <div className="flex items-center space-x-2 min-w-0">
                 <Heart className="w-4 h-4 fill-rose-500 text-rose-500 shrink-0" />
-                <h4 className="text-xs font-bold text-foreground truncate">
+                <h4 className="text-xs font-semibold text-foreground truncate">
                   Liked by ({likersModalData.likedUsers.length})
                 </h4>
               </div>
               <button
                 onClick={() => setLikersModalData(null)}
-                className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                className="p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -939,9 +936,9 @@ export function CommentSection({
                       key={user.id || idx}
                       href={`/${uHandle}`}
                       onClick={() => setLikersModalData(null)}
-                      className="flex items-center space-x-2.5 p-2 hover:bg-muted/50 rounded-xl transition-colors group"
+                      className="flex items-center space-x-2.5 p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-xl transition-colors group"
                     >
-                      <div className="relative w-7 h-7 rounded-full overflow-hidden bg-zinc-800 shrink-0 border border-border">
+                      <div className="relative w-7 h-7 rounded-full overflow-hidden bg-muted shrink-0 border border-border">
                         <Image
                           src={uAvatar}
                           alt={uName}
@@ -963,10 +960,10 @@ export function CommentSection({
               )}
             </div>
 
-            <div className="p-2.5 bg-muted/40 border-t border-border text-center">
+            <div className="p-2.5 border-t border-border text-center">
               <button
                 onClick={() => setLikersModalData(null)}
-                className="w-full py-1 text-xs font-semibold text-foreground bg-muted hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg transition-colors"
+                className="w-full py-1.5 text-xs font-semibold text-foreground spatial-inset hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors"
               >
                 Close
               </button>

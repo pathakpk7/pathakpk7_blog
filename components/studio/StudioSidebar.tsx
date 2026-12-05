@@ -39,7 +39,7 @@ export function StudioSidebar() {
         width: isSidebarCollapsed ? 0 : `${sidebarWidth}px`,
       }}
       className={cn(
-        "h-full border-r border-zinc-800 bg-zinc-900 text-zinc-100 flex flex-col justify-between shrink-0 hidden md:flex z-20 overflow-hidden",
+        "h-full border-r border-white/10 bg-[#111620]/80 backdrop-blur-xl text-zinc-100 flex flex-col justify-between shrink-0 hidden md:flex z-20 overflow-hidden",
         !isDragging && "transition-[width,opacity] duration-200 ease-out",
         isSidebarCollapsed && "opacity-0 border-r-0 pointer-events-none"
       )}

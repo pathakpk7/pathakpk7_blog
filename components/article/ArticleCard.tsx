@@ -32,42 +32,42 @@ export interface ArticleCardProps {
   className?: string;
 }
 
-const SECTION_COLOR_MAP: Record<string, { label: string; hover: string; tagBg: string; borderHover: string }> = {
+const SECTION_COLOR_MAP: Record<string, { label: string; hover: string; tagBg: string; dot: string }> = {
   technology: {
     label: "text-blue-600 dark:text-blue-400",
     hover: "group-hover:text-blue-600 dark:group-hover:text-blue-400",
     tagBg: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20",
-    borderHover: "hover:border-blue-500/50 dark:hover:border-blue-400/50",
+    dot: "bg-blue-600 dark:bg-blue-400",
   },
   science: {
     label: "text-indigo-600 dark:text-indigo-400",
     hover: "group-hover:text-indigo-600 dark:group-hover:text-indigo-400",
     tagBg: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/20",
-    borderHover: "hover:border-indigo-500/50 dark:hover:border-indigo-400/50",
+    dot: "bg-indigo-600 dark:bg-indigo-400",
   },
   coding: {
     label: "text-emerald-600 dark:text-emerald-400",
     hover: "group-hover:text-emerald-600 dark:group-hover:text-emerald-400",
     tagBg: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20",
-    borderHover: "hover:border-emerald-500/50 dark:hover:border-emerald-400/50",
+    dot: "bg-emerald-600 dark:bg-emerald-400",
   },
   ideas: {
     label: "text-amber-600 dark:text-amber-400",
     hover: "group-hover:text-amber-600 dark:group-hover:text-amber-400",
     tagBg: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20",
-    borderHover: "hover:border-amber-500/50 dark:hover:border-amber-400/50",
+    dot: "bg-amber-600 dark:bg-amber-400",
   },
   creative: {
     label: "text-orange-600 dark:text-orange-400",
     hover: "group-hover:text-orange-600 dark:group-hover:text-orange-400",
     tagBg: "bg-orange-500/10 text-orange-700 dark:text-orange-300 border-orange-500/20",
-    borderHover: "hover:border-orange-500/50 dark:hover:border-orange-400/50",
+    dot: "bg-orange-600 dark:bg-orange-400",
   },
   notes: {
     label: "text-cyan-600 dark:text-cyan-400",
     hover: "group-hover:text-cyan-600 dark:group-hover:text-cyan-400",
     tagBg: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/20",
-    borderHover: "hover:border-cyan-500/50 dark:hover:border-cyan-400/50",
+    dot: "bg-cyan-600 dark:bg-cyan-400",
   },
 };
 
@@ -109,10 +109,8 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
   const AdminOverlay = isAdmin ? (
     <div
       ref={menuRef}
-      className="absolute top-3 right-3 z-30 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150"
-      onClick={(e) => {
-        e.stopPropagation();
-      }}
+      className="absolute top-3.5 right-3.5 z-30 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150"
+      onClick={(e) => e.stopPropagation()}
     >
       <button
         type="button"
@@ -123,7 +121,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
         aria-expanded={menuOpen}
         aria-haspopup="menu"
         aria-label="Post administration options"
-        className="p-1.5 rounded-sm bg-background/95 text-foreground border border-border shadow-xs hover:bg-secondary transition-colors"
+        className="p-1.5 rounded-full spatial-panel-strong text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
       >
         <MoreVertical className="w-3.5 h-3.5" />
       </button>
@@ -132,13 +130,13 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
         <div
           role="menu"
           aria-label="Administrative actions"
-          className="absolute right-0 mt-1 w-36 py-1 bg-background border border-border rounded-sm shadow-lg z-40 text-xs animate-in fade-in duration-100"
+          className="absolute right-0 mt-1.5 w-36 py-1 spatial-panel-strong rounded-xl z-40 text-xs animate-in fade-in duration-100"
           onClick={(e) => e.stopPropagation()}
         >
           <Link
             href={`/studio/posts/${post.id}/edit`}
             role="menuitem"
-            className="flex items-center space-x-2 px-3 py-1.5 text-foreground hover:bg-secondary transition-colors"
+            className="flex items-center space-x-2 px-3 py-1.5 text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
             onClick={() => setMenuOpen(false)}
           >
             <Edit3 className="w-3.5 h-3.5" />
@@ -162,7 +160,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
   // Quote Broadsheet
   if (isQuote) {
     return (
-      <article className={cn("group relative p-8 sm:p-10 bg-amber-500/[0.04] dark:bg-amber-500/[0.07] border-l-2 border-amber-600/70 dark:border-amber-400/70 hover:bg-amber-500/[0.07] dark:hover:bg-amber-500/[0.11] transition-colors duration-200 flex flex-col justify-between space-y-6 rounded-sm shadow-xs cursor-pointer", className)}>
+      <article className={cn("group relative p-7 sm:p-9 spatial-card rounded-2xl flex flex-col justify-between space-y-6 cursor-pointer", className)}>
         {AdminOverlay}
         <Link href={`/article/${post.slug}`} prefetch={true} className="absolute inset-0 z-0" aria-label={post.title} />
         <div className="space-y-4 relative z-10 pointer-events-none">
@@ -173,7 +171,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
             <span className="text-[11px]">{formatDate(post.publishedAt)}</span>
           </div>
 
-          <div className="py-1">
+          <div className="py-1 border-l-2 border-amber-500/60 pl-4">
             <h3 className={cn(
               "text-xl sm:text-2xl font-serif-editorial font-normal tracking-tight text-foreground group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors leading-relaxed",
               isHindi && "font-devanagari text-2xl"
@@ -209,11 +207,12 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
   // Featured Lead Story
   if (variant === "featured") {
     return (
-      <article className={cn("group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 bg-card border border-border/80 hover:border-border rounded-sm shadow-xs transition-all duration-200 cursor-pointer", colors.borderHover, className)}>
+      <article className={cn("group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-9 spatial-card rounded-3xl cursor-pointer", className)}>
         {AdminOverlay}
         <Link href={`/article/${post.slug}`} prefetch={true} className="absolute inset-0 z-0" aria-label={post.title} tabIndex={-1} />
         <div className="lg:col-span-7 space-y-5 relative z-10 pointer-events-none">
           <div className="flex items-center space-x-2 text-xs">
+            <span className={cn("w-1.5 h-1.5 rounded-full", colors.dot)} />
             <span className={cn("text-[11px] font-semibold tracking-wide", colors.label)}>
               {sectionLabel}
             </span>
@@ -221,7 +220,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
             <span className="text-[11px] text-muted-foreground capitalize">{typeLabel}</span>
           </div>
 
-          <h2 className={cn("font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground transition-colors leading-[1.14]", colors.hover)}>
+          <h2 className={cn("font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-foreground transition-colors leading-[1.12]", colors.hover)}>
             {post.title}
           </h2>
 
@@ -237,7 +236,6 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
             </p>
           )}
 
-          {/* Tags */}
           {post.tags && post.tags.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pt-1 relative z-20 pointer-events-auto">
               {post.tags.slice(0, 3).map((t: any) => {
@@ -250,7 +248,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
                     href={`/search?q=${tagSlug}`}
                     onClick={(e) => e.stopPropagation()}
                     className={cn(
-                      "text-[10px] font-mono px-2 py-0.5 rounded-xs border hover:opacity-80 transition-opacity",
+                      "text-[10px] font-mono px-2.5 py-0.5 rounded-full border hover:opacity-80 transition-opacity",
                       colors.tagBg
                     )}
                   >
@@ -275,7 +273,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
 
         {hasValidCoverImage && (
           <div className="lg:col-span-5 relative z-10 pointer-events-none">
-            <div className="relative aspect-[16/10] w-full rounded-sm overflow-hidden bg-secondary flex items-center justify-center border border-border/50 block group-hover:opacity-95 transition-opacity">
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-secondary flex items-center justify-center border border-border/60 shadow-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={post.coverImageUrl!}
@@ -293,7 +291,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
   // Creative / Poetry variant
   if (variant === "creative") {
     return (
-      <article className={cn("group relative p-6 sm:p-8 bg-amber-500/[0.03] dark:bg-amber-500/[0.06] border border-amber-500/20 hover:border-amber-500/40 rounded-sm transition-all duration-200 flex flex-col justify-between space-y-6 shadow-xs cursor-pointer", className)}>
+      <article className={cn("group relative p-6 sm:p-8 spatial-card rounded-2xl flex flex-col justify-between space-y-6 cursor-pointer", className)}>
         {AdminOverlay}
         <Link href={`/article/${post.slug}`} prefetch={true} className="absolute inset-0 z-0" aria-label={post.title} />
         <div className="space-y-3 relative z-10 pointer-events-none">
@@ -324,7 +322,6 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
             </p>
           )}
 
-          {/* Tags */}
           {post.tags && post.tags.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pt-1 relative z-20 pointer-events-auto">
               {post.tags.slice(0, 2).map((t: any) => {
@@ -337,7 +334,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
                     href={`/search?q=${tagSlug}`}
                     onClick={(e) => e.stopPropagation()}
                     className={cn(
-                      "text-[10px] font-mono px-1.5 py-0.5 rounded-xs border hover:opacity-80 transition-opacity",
+                      "text-[10px] font-mono px-2 py-0.5 rounded-full border hover:opacity-80 transition-opacity",
                       colors.tagBg
                     )}
                   >
@@ -361,12 +358,13 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
   if (variant === "compact") {
     return (
       <article className={cn(
-        "group relative flex items-start justify-between py-4 border-b border-border/80 transition-colors hover:bg-secondary/40 px-3 rounded-sm cursor-pointer",
+        "group relative flex items-start justify-between p-5 spatial-card rounded-2xl cursor-pointer",
         className
       )}>
         <Link href={`/article/${post.slug}`} prefetch={true} className="absolute inset-0 z-0" aria-label={post.title} />
-        <div className="space-y-1 pr-6 relative z-10 pointer-events-none">
-          <div className="text-[11px] font-semibold">
+        <div className="space-y-1.5 pr-4 relative z-10 pointer-events-none">
+          <div className="flex items-center space-x-1.5 text-[11px] font-semibold">
+            <span className={cn("w-1.5 h-1.5 rounded-full", colors.dot)} />
             <span className={colors.label}>{sectionLabel}</span>
           </div>
           <h4 className={cn("font-serif-editorial text-base font-medium text-foreground transition-colors line-clamp-2", colors.hover)}>
@@ -386,12 +384,12 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
   // Horizontal variant
   if (variant === "horizontal") {
     return (
-      <article className={cn("group relative flex flex-col sm:flex-row gap-6 p-4 sm:p-5 bg-card border border-border/70 hover:border-border rounded-sm shadow-xs transition-all duration-200 cursor-pointer", colors.borderHover, className)}>
+      <article className={cn("group relative flex flex-col sm:flex-row gap-6 p-4 sm:p-5 spatial-card rounded-2xl cursor-pointer", className)}>
         {AdminOverlay}
         <Link href={`/article/${post.slug}`} prefetch={true} className="absolute inset-0 z-0" aria-label={post.title} tabIndex={-1} />
         {hasValidCoverImage && (
           <div className="w-full sm:w-52 shrink-0 relative z-10 pointer-events-none">
-            <div className="relative aspect-[16/10] w-full block rounded-sm overflow-hidden bg-secondary border border-border/40 group-hover:opacity-95 transition-opacity">
+            <div className="relative aspect-[16/10] w-full block rounded-xl overflow-hidden bg-secondary border border-border/50">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={post.coverImageUrl!}
@@ -405,6 +403,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
         <div className="flex flex-col justify-between space-y-3 flex-1 relative z-10 pointer-events-none">
           <div className="space-y-2">
             <div className="flex items-center space-x-2 text-xs">
+              <span className={cn("w-1.5 h-1.5 rounded-full", colors.dot)} />
               <span className={cn("text-[11px] font-semibold", colors.label)}>
                 {sectionLabel}
               </span>
@@ -420,7 +419,6 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
               </p>
             )}
 
-            {/* Tags */}
             {post.tags && post.tags.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1 relative z-20 pointer-events-auto">
                 {post.tags.slice(0, 2).map((t: any) => {
@@ -433,7 +431,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
                       href={`/search?q=${tagSlug}`}
                       onClick={(e) => e.stopPropagation()}
                       className={cn(
-                        "text-[10px] font-mono px-1.5 py-0.5 rounded-xs border hover:opacity-80 transition-opacity",
+                        "text-[10px] font-mono px-2 py-0.5 rounded-full border hover:opacity-80 transition-opacity",
                         colors.tagBg
                       )}
                     >
@@ -444,7 +442,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
               </div>
             )}
           </div>
-          <div className="flex items-center space-x-3 text-xs text-muted-foreground pt-1 border-t border-border/50">
+          <div className="flex items-center space-x-3 text-xs text-muted-foreground pt-2 border-t border-border/60">
             <span className="font-medium text-foreground">{authorName}</span>
             <span>•</span>
             <span>{formatDate(post.publishedAt)}</span>
@@ -456,14 +454,14 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
     );
   }
 
-  // Standard vertical card
+  // Standard vertical spatial card
   return (
-    <article className={cn("group relative flex flex-col space-y-4 p-5 sm:p-6 bg-card border border-border/70 hover:border-border rounded-sm shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer", colors.borderHover, className)}>
+    <article className={cn("group relative flex flex-col space-y-4 p-5 sm:p-6 spatial-card rounded-2xl cursor-pointer", className)}>
       {AdminOverlay}
       <Link href={`/article/${post.slug}`} prefetch={true} className="absolute inset-0 z-0" aria-label={post.title} tabIndex={-1} />
       {hasValidCoverImage && (
         <div className="relative z-10 pointer-events-none">
-          <div className="relative aspect-[16/10] w-full rounded-sm overflow-hidden bg-secondary border border-border/40 block group-hover:opacity-95 transition-opacity">
+          <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-secondary border border-border/50 block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={post.coverImageUrl!}
@@ -476,6 +474,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
       )}
       <div className="space-y-2 flex-1 relative z-10 pointer-events-none">
         <div className="flex items-center space-x-2 text-xs">
+          <span className={cn("w-1.5 h-1.5 rounded-full", colors.dot)} />
           <span className={cn("text-[11px] font-semibold", colors.label)}>
             {sectionLabel}
           </span>
@@ -491,7 +490,6 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
           </p>
         )}
 
-        {/* Tags */}
         {post.tags && post.tags.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 pt-1 relative z-20 pointer-events-auto">
             {post.tags.slice(0, 2).map((t: any) => {
@@ -504,7 +502,7 @@ export function ArticleCard({ post, variant = "standard", className }: ArticleCa
                   href={`/search?q=${tagSlug}`}
                   onClick={(e) => e.stopPropagation()}
                   className={cn(
-                    "text-[10px] font-mono px-1.5 py-0.5 rounded-xs border hover:opacity-80 transition-opacity",
+                    "text-[10px] font-mono px-2 py-0.5 rounded-full border hover:opacity-80 transition-opacity",
                     colors.tagBg
                   )}
                 >

@@ -60,7 +60,7 @@ export function StudioHeader() {
 
   return (
     <>
-      <header className="w-full border-b border-zinc-800 bg-zinc-900/90 backdrop-blur-md px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between sticky top-0 z-40">
+      <header className="w-full border-b border-white/10 bg-[#111620]/80 backdrop-blur-xl px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between sticky top-0 z-40">
         {/* Left: Mobile Drawer Toggle, Sidebar Collapse Toggle & Exit Button */}
         <div className="flex items-center space-x-2 sm:space-x-3">
           <button

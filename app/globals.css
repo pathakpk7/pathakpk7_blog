@@ -27,52 +27,72 @@
 
 @layer base {
   :root {
-    /* Rich Editorial Paper / Alabaster Light Palette */
-    --background: #fbf9f4;
-    --foreground: #1c1b1f;
-    --card: #ffffff;
-    --card-foreground: #1c1b1f;
-    --popover: #ffffff;
-    --popover-foreground: #1c1b1f;
+    /* Spatial Daylight Palette */
+    --background: #eef1f6;
+    --foreground: #0f172a;
+    --card: rgba(255, 255, 255, 0.74);
+    --card-foreground: #0f172a;
+    --popover: rgba(255, 255, 255, 0.9);
+    --popover-foreground: #0f172a;
     --primary: #2563eb;
     --primary-foreground: #ffffff;
-    --secondary: #f2ece0;
-    --secondary-foreground: #1c1b1f;
-    --muted: #f2ece0;
-    --muted-foreground: #5e5950;
-    --accent: #ebe3d3;
-    --accent-foreground: #1c1b1f;
+    --secondary: rgba(226, 232, 240, 0.65);
+    --secondary-foreground: #0f172a;
+    --muted: rgba(226, 232, 240, 0.55);
+    --muted-foreground: #475569;
+    --accent: rgba(219, 227, 238, 0.75);
+    --accent-foreground: #0f172a;
     --destructive: #dc2626;
     --destructive-foreground: #ffffff;
-    --border: #e3dcce;
-    --input: #e3dcce;
+    --border: rgba(15, 23, 42, 0.09);
+    --input: rgba(15, 23, 42, 0.12);
     --ring: #2563eb;
-    --radius: 0.375rem;
+    --radius: 1rem;
     --editorial-accent: #2563eb;
+
+    /* Spatial Glass Material Tokens */
+    --spatial-bg: rgba(255, 255, 255, 0.72);
+    --spatial-bg-strong: rgba(255, 255, 255, 0.88);
+    --spatial-inset: rgba(241, 245, 249, 0.72);
+    --spatial-border: rgba(15, 23, 42, 0.09);
+    --spatial-border-hover: rgba(15, 23, 42, 0.16);
+    --spatial-highlight: rgba(255, 255, 255, 0.92);
+    --spatial-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    --spatial-shadow-hover: 0 20px 44px -10px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
   }
 
   .dark {
-    /* Rich Midnight Navy-Slate Dark Palette (Never flat dead black) */
-    --background: #0d1117;
-    --foreground: #f0f3f6;
-    --card: #161b22;
-    --card-foreground: #f0f3f6;
-    --popover: #161b22;
-    --popover-foreground: #f0f3f6;
+    /* Spatial Twilight / Obsidian Glass Palette */
+    --background: #0b0e14;
+    --foreground: #f1f5f9;
+    --card: rgba(22, 27, 36, 0.7);
+    --card-foreground: #f1f5f9;
+    --popover: rgba(24, 30, 40, 0.92);
+    --popover-foreground: #f1f5f9;
     --primary: #3b82f6;
     --primary-foreground: #ffffff;
-    --secondary: #21262d;
-    --secondary-foreground: #f0f3f6;
-    --muted: #1c2128;
-    --muted-foreground: #8b949e;
-    --accent: #30363d;
-    --accent-foreground: #f0f3f6;
+    --secondary: rgba(38, 45, 58, 0.68);
+    --secondary-foreground: #f1f5f9;
+    --muted: rgba(30, 36, 48, 0.65);
+    --muted-foreground: #94a3b8;
+    --accent: rgba(45, 54, 70, 0.75);
+    --accent-foreground: #f1f5f9;
     --destructive: #f85149;
     --destructive-foreground: #ffffff;
-    --border: #30363d;
-    --input: #30363d;
-    --ring: #38bdf8;
-    --editorial-accent: #38bdf8;
+    --border: rgba(255, 255, 255, 0.1);
+    --input: rgba(255, 255, 255, 0.12);
+    --ring: #60a5fa;
+    --editorial-accent: #60a5fa;
+
+    /* Spatial Glass Material Tokens */
+    --spatial-bg: rgba(20, 25, 34, 0.68);
+    --spatial-bg-strong: rgba(24, 30, 42, 0.86);
+    --spatial-inset: rgba(13, 17, 24, 0.68);
+    --spatial-border: rgba(255, 255, 255, 0.1);
+    --spatial-border-hover: rgba(255, 255, 255, 0.2);
+    --spatial-highlight: rgba(255, 255, 255, 0.13);
+    --spatial-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.55), 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+    --spatial-shadow-hover: 0 26px 56px -12px rgba(0, 0, 0, 0.68), 0 8px 20px -4px rgba(0, 0, 0, 0.45);
   }
 
   * {
@@ -95,7 +115,7 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   img,
@@ -106,29 +126,81 @@
   }
 }
 
+/* Spatial Environment Backdrop (calm atmospheric depth, zero visual noise) */
+.spatial-canvas {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -5%, rgba(59, 130, 246, 0.08), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 10%, rgba(148, 163, 184, 0.12), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(59, 130, 246, 0.04), transparent 65%);
+  background-attachment: fixed;
+}
+
+.dark .spatial-canvas {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -5%, rgba(59, 130, 246, 0.12), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 12%, rgba(99, 102, 241, 0.07), transparent 60%),
+    radial-gradient(ellipse 75% 50% at 50% 100%, rgba(30, 41, 59, 0.35), transparent 65%);
+}
+
+/* Core Spatial Glass Material Classes */
+.spatial-panel {
+  background: var(--spatial-bg);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--spatial-border);
+  box-shadow: var(--spatial-shadow), inset 0 1px 0 0 var(--spatial-highlight);
+}
+
+.spatial-panel-strong {
+  background: var(--spatial-bg-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--spatial-border);
+  box-shadow: var(--spatial-shadow), inset 0 1px 0 0 var(--spatial-highlight);
+}
+
+.spatial-card {
+  background: var(--spatial-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--spatial-border);
+  box-shadow: var(--spatial-shadow), inset 0 1px 0 0 var(--spatial-highlight);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease,
+    border-color 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.spatial-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--spatial-border-hover);
+  box-shadow: var(--spatial-shadow-hover), inset 0 1px 0 0 var(--spatial-highlight);
+}
+
+.spatial-dock {
+  background: var(--spatial-bg-strong);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--spatial-border);
+  box-shadow: var(--spatial-shadow-hover), inset 0 1px 0 0 var(--spatial-highlight);
+}
+
+.spatial-inset {
+  background: var(--spatial-inset);
+  border: 1px solid var(--spatial-border);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.dark .spatial-inset {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
 /* Editorial & Literary Typography */
 .font-serif-editorial {
   font-family: var(--font-serif), Georgia, Cambria, "Times New Roman", Times, serif;
-  letter-spacing: -0.01em;
-}
-
-/* Enchanted Journal Fonts */
-.font-manuscript {
-  font-family: "IM Fell English", Georgia, "Times New Roman", serif;
-  letter-spacing: 0.01em;
-}
-
-.font-cormorant {
-  font-family: "Cormorant Garamond", Garamond, Georgia, serif;
-}
-
-.font-handwritten {
-  font-family: "Pinyon Script", "Brush Script MT", cursive, serif;
-  letter-spacing: 0.02em;
-}
-
-.font-eb-garamond {
-  font-family: "EB Garamond", Garamond, Georgia, serif;
+  letter-spacing: -0.015em;
 }
 
 .font-mono-code {
@@ -136,7 +208,7 @@
 }
 
 .font-devanagari {
-  font-family: var(--font-devanagari), "Noto Serif Devanagari", "Rozha One", serif;
+  font-family: var(--font-devanagari), "Noto Serif Devanagari", serif;
   line-height: 1.85;
 }
 
@@ -151,9 +223,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
-  opacity: 0.25;
-  border-radius: 4px;
+  background: rgba(100, 116, 139, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
 }
 
 /* Article Prose Styling */
@@ -178,13 +253,13 @@
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 600;
   letter-spacing: -0.015em;
-  margin-top: 2.5em;
-  margin-bottom: 0.85em;
+  margin-top: 2.3em;
+  margin-bottom: 0.8em;
   color: var(--foreground);
 }
 
 .prose-editorial p {
-  margin-bottom: 1.6em;
+  margin-bottom: 1.55em;
 }
 
 .prose-editorial blockquote {
@@ -199,16 +274,17 @@
 .prose-editorial pre,
 .prose pre,
 pre {
-  background-color: #0b0f15 !important;
+  background-color: #0d1117 !important;
   color: #e6edf3 !important;
-  border: 1px solid #1e2633 !important;
-  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0.875rem;
   padding: 1.25rem;
   overflow-x: auto;
   margin-top: 1.75em;
   margin-bottom: 1.75em;
   font-size: 0.875rem;
   line-height: 1.7;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.35);
 }
 
 .prose-editorial pre code,
@@ -227,11 +303,11 @@ pre code {
 .prose-editorial :not(pre) > code,
 .prose :not(pre) > code,
 :not(pre) > code {
-  background-color: #f0e8db;
-  color: #1c1b1f;
-  border: 1px solid #ded5c5;
-  padding: 0.15rem 0.35rem;
-  border-radius: 0.25rem;
+  background-color: rgba(15, 23, 42, 0.06);
+  color: var(--foreground);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
   font-family: var(--font-mono), monospace;
   font-size: 0.875em;
   font-weight: 500;
@@ -240,17 +316,17 @@ pre code {
 .dark .prose-editorial :not(pre) > code,
 .dark .prose :not(pre) > code,
 .dark :not(pre) > code {
-  background-color: #1a222e;
-  color: #f0f3f6;
-  border-color: #273447;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .prose-editorial > img,
 .prose-editorial > p > img,
 .prose-editorial figure > img,
 .prose-editorial div > img:not([class*="object-cover"]) {
-  border-radius: 0.5rem;
-  border: 1px solid var(--border);
+  border-radius: 1rem;
+  border: 1px solid var(--spatial-border);
   width: 100%;
   max-width: 100%;
   height: auto;
@@ -264,92 +340,6 @@ pre code {
 :focus-visible {
   outline: 2px solid var(--editorial-accent);
   outline-offset: 2px;
-}
-
-/* Enchanted Journal Animations */
-@keyframes candleFlicker {
-  0%, 100% {
-    opacity: 0.85;
-    filter: drop-shadow(0 0 25px rgba(245, 158, 11, 0.45));
-  }
-  25% {
-    opacity: 0.95;
-    filter: drop-shadow(0 0 35px rgba(245, 158, 11, 0.55));
-  }
-  50% {
-    opacity: 0.78;
-    filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.4));
-  }
-  75% {
-    opacity: 0.92;
-    filter: drop-shadow(0 0 30px rgba(245, 158, 11, 0.5));
-  }
-}
-
-.animate-candle {
-  animation: candleFlicker 5s ease-in-out infinite;
-}
-
-/* Realistic aged parchment texturing */
-.parchment-texture {
-  background-color: #E8D5AD;
-  background-image: 
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15), rgba(73, 50, 31, 0.12)),
-    radial-gradient(circle at 10% 20%, rgba(140, 103, 69, 0.08), transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(36, 25, 15, 0.1), transparent 50%);
-  box-shadow:
-    inset 0 0 45px rgba(73, 50, 31, 0.28),
-    inset 0 0 10px rgba(73, 50, 31, 0.2),
-    0 25px 60px -15px rgba(23, 17, 13, 0.75),
-    0 10px 25px -5px rgba(36, 25, 15, 0.45);
-}
-
-.parchment-texture-fresh {
-  background-color: #EDE0BE;
-  background-image: 
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.2), rgba(73, 50, 31, 0.08)),
-    radial-gradient(circle at 85% 15%, rgba(140, 103, 69, 0.06), transparent 35%),
-    radial-gradient(circle at 15% 85%, rgba(36, 25, 15, 0.08), transparent 40%);
-  box-shadow:
-    inset 0 0 35px rgba(73, 50, 31, 0.2),
-    inset 0 0 8px rgba(73, 50, 31, 0.15),
-    0 25px 60px -15px rgba(23, 17, 13, 0.7),
-    0 10px 25px -5px rgba(36, 25, 15, 0.4);
-}
-
-/* Wood desk texture: Antique oiled walnut planks with realistic grain and joint lines */
-.desk-surface {
-  background-color: #120c08;
-  background-image:
-    /* Plank joint lines */
-    repeating-linear-gradient(
-      to bottom,
-      rgba(7, 4, 2, 0.95) 0px,
-      rgba(7, 4, 2, 0.95) 3px,
-      rgba(55, 36, 22, 0.35) 4px,
-      transparent 5px,
-      transparent 175px
-    ),
-    /* Fine longitudinal wood grain fibers */
-    repeating-linear-gradient(
-      90deg,
-      rgba(45, 28, 16, 0.12) 0px,
-      rgba(45, 28, 16, 0.12) 2px,
-      transparent 2px,
-      transparent 8px
-    ),
-    /* Warm directional candlelight reflection */
-    radial-gradient(ellipse at 85% 12%, rgba(245, 158, 11, 0.28) 0%, transparent 50%),
-    /* Ambient desk center warmth */
-    radial-gradient(ellipse at 50% 50%, rgba(185, 154, 99, 0.14) 0%, transparent 65%),
-    /* Deep mahogany/walnut wood base */
-    linear-gradient(135deg, #1c130b 0%, #130c07 50%, #0a0604 100%);
-}
-
-/* Genuine iron-gall ink bleed text styling */
-.text-ink {
-  color: #1A1209;
-  text-shadow: 0 0 0.5px rgba(26, 18, 9, 0.7);
 }
 
 /* Respect user's motion preferences */

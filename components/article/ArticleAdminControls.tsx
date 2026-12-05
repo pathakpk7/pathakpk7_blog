@@ -28,7 +28,7 @@ export function ArticleAdminControls({
     <div className="flex items-center space-x-2">
       <Link
         href={`/studio/posts/${postId}/edit`}
-        className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-sm bg-secondary hover:bg-secondary/80 text-foreground text-xs font-medium transition-colors"
+        className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full spatial-panel text-foreground hover:bg-black/5 dark:hover:bg-white/10 text-xs font-medium transition-colors"
       >
         <Edit3 className="w-3.5 h-3.5" />
         <span>Edit Dispatch</span>

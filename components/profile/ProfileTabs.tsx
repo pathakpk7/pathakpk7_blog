@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArticleCard } from "@/components/article/ArticleCard";
 import { Heart, Bookmark as BookmarkIcon, MessageSquare, BookOpen, ExternalLink, ArrowRight } from "lucide-react";
-import { formatDate } from "@/lib/utils";
+import { formatDate, cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 interface PostItem {
@@ -94,29 +94,28 @@ export function ProfileTabs({
 
   return (
     <section className="space-y-8">
-      {/* Editorial Navigation Tabs */}
-      <div className="flex items-center space-x-2 border-b border-border overflow-x-auto pb-px">
+      {/* Spatial Navigation Tabs */}
+      <div className="inline-flex items-center p-1 rounded-full spatial-inset overflow-x-auto max-w-full">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
-          const Icon = tab.icon;
           return (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className="relative px-3 py-2.5 text-xs sm:text-sm font-medium transition-colors flex items-center space-x-2 rounded-sm"
+              className="relative px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors flex items-center space-x-2 rounded-full whitespace-nowrap cursor-pointer"
             >
-              <span className={isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"}>
+              <span className={cn("relative z-10", isActive ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground")}>
                 {tab.label}
               </span>
-              <span className="text-xs text-muted-foreground">
+              <span className="relative z-10 text-xs text-muted-foreground">
                 ({tab.count})
               </span>
               {isActive && (
                 <motion.div
                   layoutId="profileActiveTab"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-white/90 dark:bg-white/15 border border-black/5 dark:border-white/15 shadow-xs"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               )}
             </button>
@@ -138,14 +137,14 @@ export function ProfileTabs({
             </div>
 
             {likedPosts.length === 0 ? (
-              <div className="py-16 text-center space-y-2 bg-secondary/30 rounded-sm">
+              <div className="py-16 text-center space-y-2 spatial-panel rounded-3xl">
                 <p className="text-sm font-medium text-foreground">No appreciated dispatches yet</p>
                 <p className="text-xs text-muted-foreground">
                   Dispatches marked with appreciation will appear here.
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {likedPosts.map((post) => (
                   <ArticleCard key={post.id} post={post as any} variant="standard" />
                 ))}
@@ -166,14 +165,14 @@ export function ProfileTabs({
             </div>
 
             {bookmarkedPosts.length === 0 ? (
-              <div className="py-16 text-center space-y-2 bg-secondary/30 rounded-sm">
+              <div className="py-16 text-center space-y-2 spatial-panel rounded-3xl">
                 <p className="text-sm font-medium text-foreground">No saved articles in your reading list</p>
                 <p className="text-xs text-muted-foreground">
                   Bookmark dispatches while reading to revisit them anytime.
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {bookmarkedPosts.map((post) => (
                   <ArticleCard key={post.id} post={post as any} variant="standard" />
                 ))}
@@ -194,7 +193,7 @@ export function ProfileTabs({
             </div>
 
             {comments.length === 0 ? (
-              <div className="py-16 text-center space-y-2 bg-secondary/30 rounded-sm">
+              <div className="py-16 text-center space-y-2 spatial-panel rounded-3xl">
                 <p className="text-sm font-medium text-foreground">No responses recorded yet</p>
                 <p className="text-xs text-muted-foreground">
                   Join the dialogue on any dispatch across the publication.
@@ -205,7 +204,7 @@ export function ProfileTabs({
                 {comments.map((comment) => (
                   <article
                     key={comment.id}
-                    className="p-5 sm:p-6 bg-secondary/30 rounded-sm space-y-3"
+                    className="p-5 sm:p-6 spatial-panel rounded-2xl space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-xs">
                       <div className="flex items-center space-x-2">
@@ -258,11 +257,11 @@ export function ProfileTabs({
             </div>
 
             {publishedPosts.length === 0 ? (
-              <div className="py-16 text-center space-y-2 bg-secondary/30 rounded-sm">
+              <div className="py-16 text-center space-y-2 spatial-panel rounded-3xl">
                 <p className="text-sm font-medium text-foreground">No published dispatches yet</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {publishedPosts.map((post) => (
                   <ArticleCard key={post.id} post={post as any} variant="standard" />
                 ))}

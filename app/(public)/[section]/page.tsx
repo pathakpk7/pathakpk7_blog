@@ -251,11 +251,11 @@ export default async function SectionOrProfilePage({ params, searchParams }: Sec
     const currentTheme = sectionThemeMap[section.toLowerCase()] || sectionThemeMap.technology;
 
     return (
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12 min-h-screen">
-        {/* Section Masthead */}
-        <header className="space-y-4 pb-8 border-b border-border">
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 space-y-10 min-h-screen">
+        {/* Spatial Section Masthead */}
+        <header className="spatial-panel rounded-3xl p-6 sm:p-10 space-y-4">
           <div className="flex items-center space-x-2.5">
-            <span className={cn("px-2.5 py-0.5 text-[11px] font-mono font-medium rounded-xs border", currentTheme.badge)}>
+            <span className={cn("px-3 py-1 text-[11px] font-mono font-medium rounded-full border", currentTheme.badge)}>
               {section.toUpperCase()}
             </span>
             <span className="text-xs text-muted-foreground">Archive</span>
@@ -267,8 +267,8 @@ export default async function SectionOrProfilePage({ params, searchParams }: Sec
             {sectionConfig.subtitle}
           </p>
 
-          {/* Minimal Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2 pt-4">
+          {/* Spatial Pill Filter Tabs */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-3">
             {availableTypes.map((t) => {
               const isActive = (!typeFilter && t === "ALL") || typeFilter === t;
               return (
@@ -277,10 +277,10 @@ export default async function SectionOrProfilePage({ params, searchParams }: Sec
                   href={t === "ALL" ? `/${normalizedSection}` : `/${normalizedSection}?type=${t.toLowerCase()}`}
                   prefetch={true}
                   className={cn(
-                    "px-3 py-1 text-xs rounded-sm transition-all",
+                    "px-3.5 py-1.5 text-xs rounded-full transition-all",
                     isActive
                       ? currentTheme.tabActive
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                      : "spatial-inset text-muted-foreground hover:text-foreground"
                   )}
                 >
                   {t === "ALL" ? "All Dispatches" : t.replace(/_/g, " ").toLowerCase()}
@@ -292,13 +292,13 @@ export default async function SectionOrProfilePage({ params, searchParams }: Sec
 
         {/* Publications Grid */}
         {posts.length === 0 ? (
-          <div className="py-24 text-center space-y-3 bg-secondary/30 rounded-sm">
+          <div className="py-24 text-center space-y-3 spatial-panel rounded-3xl">
             <p className="text-base font-medium text-foreground">
               {typeFilter ? `No publications under ${typeFilter.toLowerCase()} in this section.` : "No publications found in this section yet."}
             </p>
             <p className="text-xs text-muted-foreground">
               {typeFilter ? (
-                <Link href={`/${normalizedSection}`} prefetch={true} className="text-foreground hover:underline">
+                <Link href={`/${normalizedSection}`} prefetch={true} className="text-blue-600 dark:text-blue-400 hover:underline">
                   View all {sectionConfig.title} dispatches
                 </Link>
               ) : (
@@ -307,7 +307,7 @@ export default async function SectionOrProfilePage({ params, searchParams }: Sec
             </p>
           </div>
         ) : (
-          <div className={isCreative ? "grid grid-cols-1 md:grid-cols-2 gap-8" : "grid grid-cols-1 md:grid-cols-3 gap-8"}>
+          <div className={isCreative ? "grid grid-cols-1 md:grid-cols-2 gap-6" : "grid grid-cols-1 md:grid-cols-3 gap-6"}>
             {posts.map((post) => (
               <ArticleCard
                 key={post.id}
@@ -438,22 +438,22 @@ export default async function SectionOrProfilePage({ params, searchParams }: Sec
   const isViewerOwner = isOwnProfile || isCurrentAdmin;
 
   return (
-    <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 min-h-screen">
+    <main className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 space-y-8 min-h-screen">
       <div>
         <Link
           href="/"
-          className="inline-flex items-center space-x-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+          className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full spatial-panel text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Home</span>
         </Link>
       </div>
 
-      {/* User Profile Header */}
-      <section className="space-y-6 pb-8 border-b border-border">
+      {/* Spatial User Profile Header */}
+      <section className="spatial-panel rounded-3xl p-6 sm:p-9 space-y-6">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex items-center space-x-4">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-muted border border-border shrink-0">
+            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-muted border border-border shrink-0 shadow-sm">
               <Image
                 src={avatarUrl}
                 alt={profile.displayName}
@@ -467,7 +467,7 @@ export default async function SectionOrProfilePage({ params, searchParams }: Sec
                   {profile.displayName}
                 </h1>
                 {isAdmin && (
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded-full spatial-inset text-[10px] font-medium text-blue-600 dark:text-blue-400 uppercase tracking-wider">
                     Author
                   </span>
                 )}
@@ -482,11 +482,11 @@ export default async function SectionOrProfilePage({ params, searchParams }: Sec
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {isOwnProfile && (
               <Link
                 href="/settings"
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-medium text-foreground hover:bg-secondary rounded-sm transition-colors border border-border"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-medium text-foreground spatial-inset hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors"
               >
                 <Settings className="w-3.5 h-3.5" />
                 <span>Edit Settings</span>
@@ -498,7 +498,7 @@ export default async function SectionOrProfilePage({ params, searchParams }: Sec
                 href={profile.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-medium text-foreground hover:bg-secondary rounded-sm transition-colors border border-border"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-medium text-foreground spatial-inset hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors"
               >
                 <span>Website</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -513,25 +513,25 @@ export default async function SectionOrProfilePage({ params, searchParams }: Sec
           </p>
         )}
 
-        {/* Minimal Metrics */}
-        <div className="flex items-center space-x-8 pt-4 text-xs text-muted-foreground">
+        {/* Metrics */}
+        <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-muted-foreground">
           {(isAdmin || hasPublishedPosts) && (
-            <div>
+            <div className="px-3.5 py-1.5 rounded-full spatial-inset">
               <span className="font-semibold text-foreground mr-1">{userPosts.length}</span>
               <span>Dispatches</span>
             </div>
           )}
-          <div>
+          <div className="px-3.5 py-1.5 rounded-full spatial-inset">
             <span className="font-semibold text-foreground mr-1">{likedPosts.length}</span>
             <span>Appreciations</span>
           </div>
           {isViewerOwner && (
-            <div>
+            <div className="px-3.5 py-1.5 rounded-full spatial-inset">
               <span className="font-semibold text-foreground mr-1">{bookmarkedPosts.length}</span>
               <span>Saved</span>
             </div>
           )}
-          <div>
+          <div className="px-3.5 py-1.5 rounded-full spatial-inset">
             <span className="font-semibold text-foreground mr-1">{userComments.length}</span>
             <span>Notes</span>
           </div>

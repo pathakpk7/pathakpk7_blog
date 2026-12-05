@@ -129,18 +129,18 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     <AnimatePresence>
       <div
         onClick={onClose}
-        className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/40 backdrop-blur-xs cursor-pointer"
+        className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/35 backdrop-blur-sm cursor-pointer"
       >
         <motion.div
           onClick={(e) => e.stopPropagation()}
-          initial={{ opacity: 0, scale: 0.98, y: -8 }}
+          initial={{ opacity: 0, scale: 0.97, y: -10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.98, y: -8 }}
-          transition={{ duration: 0.16 }}
-          className="relative w-full max-w-2xl bg-background rounded-sm border border-border shadow-2xl overflow-hidden flex flex-col max-h-[80vh] cursor-default"
+          exit={{ opacity: 0, scale: 0.97, y: -10 }}
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full max-w-2xl spatial-panel-strong rounded-3xl overflow-hidden flex flex-col max-h-[80vh] cursor-default"
         >
           {/* Search Header Input */}
-          <div className="flex items-center px-4 py-3.5 border-b border-border space-x-3 bg-secondary/30">
+          <div className="flex items-center px-5 py-4 border-b border-border space-x-3">
             <Search className="w-4 h-4 text-muted-foreground shrink-0" />
             <div className="flex-1 flex items-center space-x-2">
               <input
@@ -159,26 +159,26 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   setQuery("");
                   inputRef.current?.focus();
                 }}
-                className="p-1 text-muted-foreground hover:text-foreground transition-colors"
+                className="p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                 title="Clear search"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
-            <kbd className="hidden sm:inline text-[10px] bg-secondary px-1.5 py-0.5 rounded-xs border border-border text-muted-foreground font-mono">
+            <kbd className="hidden sm:inline text-[10px] spatial-inset px-2 py-0.5 rounded-full text-muted-foreground font-mono">
               ESC
             </kbd>
           </div>
 
           {/* Quick Filter Bar */}
-          <div className="flex items-center space-x-2 px-4 py-2 border-b border-border text-xs text-muted-foreground">
+          <div className="flex items-center space-x-2 px-5 py-2.5 border-b border-border text-xs text-muted-foreground">
             <span>Filter by:</span>
             <button
               onClick={() => handleFilterClick("#")}
               className={cn(
-                "px-2 py-0.5 rounded-sm transition-colors",
-                query.startsWith("#") ? "bg-foreground text-background font-medium" : "hover:text-foreground hover:bg-secondary"
+                "px-3 py-1 rounded-full transition-colors cursor-pointer",
+                query.startsWith("#") ? "bg-primary text-primary-foreground font-medium" : "spatial-inset hover:text-foreground"
               )}
             >
               #tags
@@ -186,8 +186,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             <button
               onClick={() => handleFilterClick("@")}
               className={cn(
-                "px-2 py-0.5 rounded-sm transition-colors",
-                query.startsWith("@") ? "bg-foreground text-background font-medium" : "hover:text-foreground hover:bg-secondary"
+                "px-3 py-1 rounded-full transition-colors cursor-pointer",
+                query.startsWith("@") ? "bg-primary text-primary-foreground font-medium" : "spatial-inset hover:text-foreground"
               )}
             >
               @authors
@@ -220,7 +220,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       <button
                         key={topic}
                         onClick={() => setQuery(topic)}
-                        className="px-2.5 py-1 rounded-sm bg-secondary text-foreground hover:bg-secondary/80 transition-colors"
+                        className="px-3 py-1.5 rounded-full spatial-inset text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                       >
                         {topic}
                       </button>
@@ -242,7 +242,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           key={author.id}
                           href={`/${author.username}`}
                           onClick={onClose}
-                          className="flex items-center space-x-3 p-2.5 rounded-sm hover:bg-secondary transition-colors group"
+                          className="flex items-center space-x-3 p-2.5 rounded-2xl spatial-inset hover:bg-black/5 dark:hover:bg-white/10 transition-colors group"
                         >
                           <div className="relative w-8 h-8 rounded-full overflow-hidden bg-muted border border-border shrink-0">
                             <Image
@@ -273,7 +273,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         <button
                           key={tag.id}
                           onClick={() => setQuery(`#${tag.name}`)}
-                          className="px-2.5 py-1 rounded-sm bg-secondary text-foreground text-xs hover:bg-secondary/80 transition-colors"
+                          className="px-3 py-1 rounded-full spatial-inset text-foreground text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                         >
                           #{tag.name} <span className="text-muted-foreground">({tag.postCount})</span>
                         </button>

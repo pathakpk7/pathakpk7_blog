@@ -241,9 +241,9 @@ export function NotificationCenter({
   return (
     <div className="space-y-6">
       {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-card p-4 rounded-sm border border-border shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 spatial-panel p-4 sm:p-5 rounded-2xl">
         <div className="flex items-center space-x-3">
-          <div className="p-2 rounded-sm bg-secondary text-foreground">
+          <div className="p-2.5 rounded-full spatial-inset text-foreground">
             <Bell className="w-4 h-4" />
           </div>
           <div>
@@ -366,7 +366,7 @@ export function NotificationCenter({
           )}
 
           {personalNotifications.length === 0 ? (
-            <div className="p-12 text-center rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3 shadow-xs">
+            <div className="p-12 text-center rounded-3xl spatial-panel space-y-3">
               <Bell className="w-8 h-8 mx-auto text-muted-foreground/60 stroke-1" />
               <h3 className="text-sm font-semibold text-foreground">No notifications</h3>
               <p className="text-xs text-muted-foreground max-w-sm mx-auto">
@@ -382,7 +382,7 @@ export function NotificationCenter({
               return (
                 <div
                   key={item.id}
-                  className="relative overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 group bg-white dark:bg-zinc-900 shadow-xs"
+                  className="relative overflow-hidden rounded-2xl spatial-card group"
                 >
                   {/* Swipe reveal background: ONLY on mobile during active swipe */}
                   {isBeingSwiped && swipeOffset > 5 && (
@@ -400,8 +400,8 @@ export function NotificationCenter({
                       transform: isBeingSwiped && swipeOffset > 0 ? `translateX(${swipeOffset}px)` : "none",
                       transition: isBeingSwiped ? "none" : "transform 0.15s ease-out",
                     }}
-                    className={`relative z-10 flex items-center justify-between p-3.5 sm:p-4 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/60 transition-colors gap-3 ${
-                      !item.read ? "bg-blue-50/70 dark:bg-blue-950/30 border-l-4 border-l-blue-600" : ""
+                    className={`relative z-10 flex items-center justify-between p-3.5 sm:p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-colors gap-3 ${
+                      !item.read ? "bg-blue-500/10 border-l-4 border-l-blue-600" : ""
                     }`}
                   >
                     {/* Checkbox (if in selection mode) */}
@@ -502,7 +502,7 @@ export function NotificationCenter({
                 return (
                   <div
                     key={batch.id}
-                    className="p-4 rounded-2xl bg-card border border-border hover:border-border/80 transition-all flex flex-col justify-between space-y-3 shadow-xs"
+                    className="p-4 rounded-2xl spatial-card flex flex-col justify-between space-y-3"
                   >
                     {/* Card Title & Link */}
                     <div className="flex items-start justify-between gap-2">

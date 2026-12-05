@@ -53,10 +53,15 @@ export function ArticleActions({
   const isLoggedIn = !!session?.user || initialIsLoggedIn;
   const userEmail = session?.user?.email?.toLowerCase();
   const currentUserId = session?.user?.id;
-  const currentUsername = (session?.user as any)?.username || (session?.user?.name ? session.user.name.toLowerCase().replace(/\s+/g, "_") : "reader");
+  const currentUsername =
+    (session?.user as any)?.username ||
+    (session?.user?.name ? session.user.name.toLowerCase().replace(/\s+/g, "_") : "reader");
   const currentDisplayName = session?.user?.name || "You";
   const currentAvatar = getSafeAvatarUrl(session?.user?.image, currentUsername);
-  const isAdmin = (session?.user as any)?.role === "ADMIN" || userEmail === "prasoon7pathak@gmail.com" || initialIsAdmin;
+  const isAdmin =
+    (session?.user as any)?.role === "ADMIN" ||
+    userEmail === "prasoon7pathak@gmail.com" ||
+    initialIsAdmin;
 
   const [liked, setLiked] = useState(initialLiked);
   const [likeCount, setLikeCount] = useState(initialLikeCount);
@@ -176,16 +181,16 @@ export function ArticleActions({
 
   return (
     <>
-      <div className="flex items-center space-x-1 sm:space-x-1.5 bg-background/95 border border-border px-3 py-1.5 rounded-sm shadow-xl backdrop-blur-md max-w-[calc(100vw-24px)] transition-all">
-        {/* Like and Appreciation */}
+      <div className="flex items-center space-x-1 sm:space-x-1.5 spatial-dock px-3 py-1.5 rounded-full max-w-[calc(100vw-24px)] transition-all">
+        {/* Like */}
         <div className="flex items-center">
           <button
             onClick={handleLike}
             className={cn(
-              "flex items-center space-x-1.5 px-2.5 py-1 text-xs rounded-sm transition-colors",
+              "flex items-center space-x-1.5 px-3 py-1.5 text-xs rounded-full transition-colors cursor-pointer",
               liked
-                ? "text-rose-600 bg-rose-50 dark:bg-rose-950/40"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                ? "text-rose-600 bg-rose-500/15 dark:text-rose-400"
+                : "text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10"
             )}
             title={liked ? "Unlike dispatch" : "Appreciate dispatch"}
             aria-label="Appreciate article"
@@ -197,7 +202,7 @@ export function ArticleActions({
           {likeCount > 0 && (
             <button
               onClick={() => setShowLikedModal(true)}
-              className="p-1 text-xs text-muted-foreground hover:text-foreground transition-colors ml-0.5"
+              className="p-1.5 text-xs text-muted-foreground hover:text-foreground rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
               title="View reader appreciations"
               aria-label="View readers who appreciated this article"
             >
@@ -206,16 +211,16 @@ export function ArticleActions({
           )}
         </div>
 
-        <span className="w-px h-3.5 bg-border mx-1" />
+        <span className="w-px h-4 bg-border mx-0.5" />
 
         {/* Bookmark */}
         <button
           onClick={handleBookmark}
           className={cn(
-            "flex items-center space-x-1 px-2.5 py-1 text-xs rounded-sm transition-colors",
+            "flex items-center space-x-1.5 px-3 py-1.5 text-xs rounded-full transition-colors cursor-pointer",
             bookmarked
-              ? "text-blue-600 bg-blue-50 dark:bg-blue-950/40"
-              : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+              ? "text-blue-600 bg-blue-500/15 dark:text-blue-400"
+              : "text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10"
           )}
           title={bookmarked ? "Saved in library" : "Save to library"}
           aria-label="Bookmark article"
@@ -224,12 +229,12 @@ export function ArticleActions({
           <span className="font-medium text-foreground">{bookmarkCount}</span>
         </button>
 
-        <span className="w-px h-3.5 bg-border mx-1" />
+        <span className="w-px h-4 bg-border mx-0.5" />
 
         {/* Comment Navigation */}
         <a
           href="#comments"
-          className="flex items-center space-x-1 px-2.5 py-1 text-xs text-muted-foreground hover:text-foreground hover:bg-secondary rounded-sm transition-colors"
+          className="flex items-center space-x-1.5 px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors"
           title="View conversation"
           aria-label="View comments"
         >
@@ -237,12 +242,12 @@ export function ArticleActions({
           <span className="font-medium text-foreground">{commentCount}</span>
         </a>
 
-        <span className="w-px h-3.5 bg-border mx-1" />
+        <span className="w-px h-4 bg-border mx-0.5" />
 
         {/* Share */}
         <button
           onClick={handleShare}
-          className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary rounded-sm transition-colors"
+          className="p-2 text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors cursor-pointer"
           title="Share dispatch"
           aria-label="Share article link"
         >
@@ -252,10 +257,10 @@ export function ArticleActions({
         {/* Admin Quick Options */}
         {isAdmin && (
           <>
-            <span className="w-px h-3.5 bg-border mx-1" />
+            <span className="w-px h-4 bg-border mx-0.5" />
             <Link
               href={`/studio/posts/${postId}/edit`}
-              className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary rounded-sm transition-colors"
+              className="p-2 text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors"
               title="Edit in Studio"
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -279,16 +284,16 @@ export function ArticleActions({
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.15 }}
-              className="w-full max-w-sm rounded-sm bg-background border border-border shadow-2xl overflow-hidden"
+              transition={{ duration: 0.16 }}
+              className="w-full max-w-sm rounded-2xl spatial-panel-strong overflow-hidden"
             >
               <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-                <span className="text-xs font-medium text-foreground">
+                <span className="text-xs font-semibold text-foreground">
                   Appreciated by ({likedUsers.length})
                 </span>
                 <button
                   onClick={() => setShowLikedModal(false)}
-                  className="p-1 text-muted-foreground hover:text-foreground transition-colors"
+                  className="p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                   aria-label="Close"
                 >
                   <X className="w-4 h-4" />
@@ -311,7 +316,7 @@ export function ArticleActions({
                         key={user.id || idx}
                         href={`/${uHandle}`}
                         onClick={() => setShowLikedModal(false)}
-                        className="flex items-center justify-between p-2 hover:bg-secondary rounded-sm transition-colors group"
+                        className="flex items-center justify-between p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-xl transition-colors group"
                       >
                         <div className="flex items-center space-x-3 min-w-0">
                           <div className="relative w-7 h-7 rounded-full overflow-hidden bg-muted shrink-0 border border-border">
@@ -323,12 +328,8 @@ export function ArticleActions({
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-xs font-medium text-foreground truncate">
-                              {uName}
-                            </p>
-                            <p className="text-[11px] text-muted-foreground truncate">
-                              @{uHandle}
-                            </p>
+                            <p className="text-xs font-medium text-foreground truncate">{uName}</p>
+                            <p className="text-[11px] text-muted-foreground truncate">@{uHandle}</p>
                           </div>
                         </div>
                         <ExternalLink className="w-3.5 h-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
